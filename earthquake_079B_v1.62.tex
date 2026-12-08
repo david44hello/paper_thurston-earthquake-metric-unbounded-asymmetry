@@ -1,0 +1,1309 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.90in,bottom=0.90in,left=0.95in,right=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.markings}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdfencoding=auto,pdftitle={Thurston's earthquake metric has unbounded asymmetry, and short earthquakes are geodesics},pdfauthor={Dave Goel},pdfsubject={Primary 30F60, 32G15; Secondary 30F10, 52A21},pdfkeywords={Teichm\"uller space, earthquake metric, Thurston metric, Weil--Petersson completion, asymmetric Finsler metric, mapping class group}]{hyperref}
+
+\definecolor{ProvedGreen}{RGB}{27,120,55}
+\definecolor{PriorGreen}{RGB}{186,228,179}
+\definecolor{ProvedRed}{RGB}{178,24,43}
+\definecolor{PriorRed}{RGB}{244,185,180}
+\definecolor{OpenGray}{RGB}{110,110,110}
+\definecolor{OpenGrayLight}{RGB}{240,240,240}
+\definecolor{CurveBlue}{RGB}{33,102,172}
+\definecolor{CurveBlueLight}{RGB}{224,238,248}
+\definecolor{AccentGold}{RGB}{168,94,0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cML}{\mathcal{ML}}
+\newcommand{\cPML}{\mathcal{PML}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Isom}{\mathrm{Isom}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\dWP}{d_{\mathrm{WP}}}
+\newcommand{\dTh}{d_{\mathrm{Th}}}
+\newcommand{\dTeich}{d_{\mathrm{Teich}}}
+\newcommand{\wWP}{\omega_{\mathrm{WP}}}
+\newcommand{\vfield}{\mathbf{v}}
+
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.50}
+
+\title[Thurston's earthquake metric: unbounded asymmetry and short geodesics]{Thurston's earthquake metric has unbounded asymmetry, and short earthquakes are geodesics}
+
+\author{Dave Goel}
+
+\date{First version: December 8, 2026. This version: December 8, 2026.}
+
+\subjclass[2020]{Primary 30F60, 32G15; Secondary 30F10, 52A21}
+\keywords{Teichm\"uller space, earthquake metric, Thurston metric, Weil--Petersson completion, asymmetric Finsler metric, mapping class group}
+
+\begin{document}
+
+\begin{abstract}
+We resolve several open questions on the global and infinitesimal geometry of Thurston's earthquake metric on Teichm\"uller space posed by Huang, Ohshika, Pan, and Papadopoulos, and disprove and correct two theorems from their work (Theorems~1.10 and~1.33). For every finite-type hyperbolic surface, we prove that the left and right earthquake metrics are not bi-Lipschitz equivalent, exhibiting logarithmic asymmetry blowup near every pinching boundary, and we construct explicit short left earthquake segments that are minimizing geodesics. On every Weil--Petersson boundary stratum, we prove that the induced inner path metric of the extended earthquake distance coincides with the intrinsic earthquake metric; on the twice-punctured torus, we further establish local ambient geodesicity for short stratum earthquakes and show that the Fenchel--Nielsen retraction fails to be Lipschitz. Finally, disproving and correcting prior theorems on isometries and strict asymmetry, we determine the exact isometry and anti-isometry group and classify every point where the earthquake and Thurston norms are symmetric.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In his foundational paper on minimal stretch maps between hyperbolic surfaces \cite[\S5, Theorem~5.2]{Thurston1998}, Thurston introduced an asymmetric weak Finsler norm on the tangent bundle of Teichm\"uller space $\cT(S)$ whose unit ball is the convex hull of normalized left earthquake vector fields, and established its symplectic polar duality with his asymmetric Lipschitz norm via Wolpert's Weil--Petersson symplectic form. Thurston remarked that earthquake paths are not geodesics for this norm \cite[p.~22]{Thurston1998}, and for more than two decades almost nothing was known about the associated global distance $d_e$ (see also Barbot--Fillastre \cite[p.~650]{BarbotFillastre2020}).
+
+Huang, Ohshika, Pan, and Papadopoulos \cite{HOPP24} recently initiated the systematic global study of $(\cT(S), d_e)$. They proved that $d_e$ is incomplete, that its forward finite-distance completion coincides with the Weil--Petersson augmented Teichm\"uller space $\overline{\cT(S)}$ (projecting to the Deligne--Mumford compactification $\overline{\cM(S)}$), that $d_e$ and its reversed (right) earthquake metric $d_e^\#(x,y):=d_e(y,x)$ are topologically and coarsely equivalent, and that sufficiently long left earthquake paths fail to be $d_e$-geodesics. At the same time, they left open a suite of fundamental structural questions concerning geodesic convexity (\cite[Question~1.16]{HOPP24}), bi-Lipschitz equivalence of $d_e$ and $d_e^\#$ (\cite[Question~1.36]{HOPP24}), the existence of explicit geodesics and short earthquake geodesics (\cite[Questions~1.13--1.15]{HOPP24}), and the metric induced on boundary strata of $\overline{\cT(S)}$ (\cite[Question~1.26]{HOPP24}).
+
+In the companion paper \cite{Goel26A}, we prove that $(\cT(S), d_e)$ is geodesically convex for every finite-type hyperbolic surface $S$ (settling \cite[Question~1.16]{HOPP24}) and that $(\cT(S), d_e)$ and its continuous extension $(\overline{\cT(S)}, \bar{d}_e)$ are convergence-symmetric (settling \cite[Question~8.15]{SOPE26}). Remarkably, Huang, Ohshika, Pan, and Papadopoulos observed right after \cite[Question~1.36]{HOPP24} that bi-Lipschitz equivalence of $d_e$ and $d_e^\#$ would suffice to deduce geodesic existence, while suspecting it fails. In the present paper we prove that it indeed fails quantitatively on every finite-type surface, resolve the short-geodesic and boundary-stratum inner-metric problems, and establish the exact symmetry and isometry classifications.
+
+\begin{figure}[p]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\small]
+\hypersetup{citecolor=.}
+
+\node[font=\small\bfseries] at (0.05, 7.65) {(a) Asymmetry blowup (Question~1.36) and disproof of ``$R(x)>1$ everywhere'' (\cite[Theorem~1.33]{HOPP24})};
+
+\begin{scope}[shift={(-7.2, 2.25)}]
+\draw[rounded corners=4pt, draw=OpenGray!55, fill=OpenGrayLight!35, line width=0.7pt] (-0.4, -0.8) rectangle (6.7, 5.0);
+\node[font=\footnotesize\bfseries, text=OpenGray] at (3.15, 4.65) {BEFORE \cite{HOPP24}};
+
+\draw[->, line width=0.8pt] (0.5, 0.3) -- (6.2, 0.3) node[right, font=\scriptsize] {$\ell_\alpha$};
+\draw[->, line width=0.8pt] (0.5, 0.3) -- (0.5, 4.2) node[above, font=\scriptsize] {$R(x)$};
+\draw[dashed, OpenGray!70, line width=0.6pt] (0.5, 1.58) -- (6.1, 1.58);
+\node[left, font=\scriptsize] at (0.48, 1.58) {$1$};
+\node[below, font=\scriptsize] at (0.5, 0.25) {$0$};
+
+\fill[OpenGray!22] (0.55, 1.64) rectangle (2.25, 3.95);
+\draw[dashed, OpenGray, line width=0.7pt] (2.25, 1.64) -- (2.25, 3.95);
+\node[font=\Large\bfseries, text=OpenGray] at (1.40, 3.05) {?};
+\node[align=center, font=\scriptsize, text=OpenGray] at (1.40, 2.12) {bounded or\\unbounded?};
+
+\fill[PriorRed!75] (2.25, 1.88) .. controls (3.35, 2.02) and (4.70, 2.12) .. (5.95, 2.18)
+  -- (5.95, 2.66) .. controls (4.70, 2.60) and (3.35, 2.50) .. (2.25, 2.34) -- cycle;
+\draw[ProvedRed!55, dashed, line width=0.75pt] (2.25, 1.88) .. controls (3.35, 2.02) and (4.70, 2.12) .. (5.95, 2.18)
+  -- (5.95, 2.66) .. controls (4.70, 2.60) and (3.35, 2.50) .. (2.25, 2.34) -- cycle;
+\draw[ProvedRed!65, dashed, line width=0.9pt] (2.25, 2.11) .. controls (3.40, 2.26) and (4.70, 2.36) .. (5.95, 2.42);
+\node[align=center, font=\scriptsize, text=ProvedRed!85!black] at (4.20, 3.15) {claimed $R(x)>1$\\everywhere on $\cT(S)$};
+\node[align=center, font=\scriptsize, text=OpenGray] at (4.10, 0.88) {no direct proof of $d_e\neq d_e^\#$};
+\end{scope}
+
+\draw[->, line width=2.0pt, draw=ProvedGreen] (-0.25, 4.65) -- (0.40, 4.65);
+
+\begin{scope}[shift={(0.8, 2.25)}]
+\draw[rounded corners=4pt, draw=ProvedGreen!65, fill=white, line width=0.9pt] (-0.4, -0.8) rectangle (6.9, 5.0);
+\node[font=\footnotesize\bfseries, text=ProvedGreen] at (3.25, 4.65) {AFTER (this paper)};
+
+\draw[->, line width=0.8pt] (0.5, 0.3) -- (6.35, 0.3) node[right, font=\scriptsize] {$\ell_\alpha$};
+\draw[->, line width=0.8pt] (0.5, 0.3) -- (0.5, 4.2) node[above, font=\scriptsize] {$R(x)$};
+\draw[dashed, OpenGray!70, line width=0.6pt] (0.5, 1.58) -- (6.2, 1.58);
+\node[left, font=\scriptsize] at (0.48, 1.58) {$1$};
+\node[below, font=\scriptsize] at (0.5, 0.25) {$0$};
+
+\fill[PriorRed!18] (0.55, 1.64) rectangle (2.25, 3.95);
+\draw[dashed, OpenGray!75, line width=0.7pt] (2.25, 1.64) -- (2.25, 3.95);
+
+\fill[PriorRed!45] (2.25, 1.88) .. controls (3.35, 2.02) and (4.70, 2.12) .. (5.95, 2.18)
+  -- (5.95, 2.66) .. controls (4.70, 2.60) and (3.35, 2.50) .. (2.25, 2.34) -- cycle;
+\draw[ProvedRed!55, dashed, line width=0.75pt] (2.25, 1.88) .. controls (3.35, 2.02) and (4.70, 2.12) .. (5.95, 2.18)
+  -- (5.95, 2.66) .. controls (4.70, 2.60) and (3.35, 2.50) .. (2.25, 2.34) -- cycle;
+\node[font=\tiny, text=ProvedRed!80!black] at (5.05, 2.40) {prior claim \cite{HOPP24}};
+
+\draw[ProvedRed, line width=1.8pt, smooth, domain=0.62:6.05, samples=60]
+  plot (\x, {2.42 + 0.50*ln(1 + 2.6/(\x - 0.48))});
+
+\draw[ProvedGreen!85!black, line width=1.5pt, dashed, smooth, domain=0.75:6.05, samples=60]
+  plot (\x, {1.58 + 0.036*(\x - 3.65)*(\x - 3.65)/(0.35*(\x - 0.50) + 0.10)});
+
+\node[anchor=west, align=left, font=\scriptsize\bfseries, text=ProvedRed] at (2.36, 3.92) {PROVED: blows up ($\to\infty$)};
+\node[anchor=west, align=left, font=\scriptsize, text=ProvedRed!85!black] at (2.36, 3.48) {not bi-Lipschitz (Thm.~\ref*{thm:q1})};
+\node[anchor=west, font=\tiny, text=ProvedRed!85!black] at (2.38, 3.00) {generic $S_{g,n}$: $R>1$ confirmed};
+
+\draw[ProvedRed, line width=1.2pt] (3.55, 2.14) -- (3.75, 2.34) (3.55, 2.34) -- (3.75, 2.14);
+\fill[ProvedGreen] (3.65, 1.58) circle (3.3pt);
+\node[above, font=\tiny\bfseries, text=ProvedGreen!85!black] at (5.08, 1.66) {slice ($S_{1,1}, S_{0,4}$)};
+
+\draw[ProvedRed, line width=0.95pt, ->] (3.65, 2.08) -- (3.65, 1.67);
+\draw[ProvedRed, line width=0.95pt, ->] (3.65, 1.48) -- (3.65, 1.28);
+\node[draw=ProvedRed, fill=PriorRed!22, rounded corners=2.5pt, inner sep=2.6pt, align=center, font=\scriptsize, text=ProvedRed!90!black] at (3.65, 0.84) {\textbf{DISPROVED (``$R>1$ everywhere''):}\\$R=1$ at square $S_{1,1}^{\square}$ \& $S_{0,4}^{\square}$ (Thm.~\ref*{thm:sym}; Fig.~\ref*{fig:disproofs})};
+\end{scope}
+
+\node[font=\small\bfseries] at (0.05, 0.90) {(b) Short earthquake geodesics and boundary strata in $\overline{\cT(S)}$ (Questions~1.13--1.14 \& 1.26)};
+
+\begin{scope}[shift={(-7.2, -4.70)}]
+\draw[rounded corners=4pt, draw=OpenGray!55, fill=OpenGrayLight!35, line width=0.7pt] (-0.4, -0.75) rectangle (6.7, 5.25);
+\node[font=\footnotesize\bfseries, text=OpenGray] at (3.15, 4.90) {BEFORE \cite{HOPP24}};
+
+\fill[white] (0.3, 1.15) rectangle (6.15, 4.40);
+\draw[OpenGray!70, line width=0.7pt] (0.3, 1.15) rectangle (6.15, 4.40);
+\node[font=\scriptsize, text=OpenGray] at (0.85, 4.12) {$\cT(S)$};
+
+\draw[ProvedRed!65, line width=1.6pt, ->] (0.85, 3.45) -- (5.65, 3.45);
+\node[above, font=\scriptsize, text=ProvedRed!80!black] at (3.45, 3.48) {long left earthquake: non-geodesic \cite{HOPP24}};
+
+\draw[OpenGray, line width=1.6pt, dashed, ->] (0.85, 2.30) -- (2.25, 2.30);
+\node[above, align=center, font=\scriptsize, text=OpenGray] at (1.55, 2.38) {short\\earthquake: ?};
+\node[align=center, font=\scriptsize, text=OpenGray] at (4.52, 2.40) {no explicit $d_e$-geodesic\\known on any $S_{g,n}$};
+
+\draw[OpenGray, line width=2.4pt] (0.3, 1.15) -- (6.15, 1.15);
+\fill[OpenGray] (1.35, 1.15) circle (2.2pt);
+\fill[OpenGray] (5.05, 1.15) circle (2.2pt);
+\node[above, font=\scriptsize, text=OpenGray] at (1.35, 1.22) {$\bar{x}$};
+\node[above, font=\scriptsize, text=OpenGray] at (5.05, 1.22) {$\bar{y}$};
+\fill[white] (3.20, 1.15) circle (6.5pt);
+\node[font=\footnotesize\bfseries, text=OpenGray] at (3.20, 1.15) {?};
+\node[font=\scriptsize, text=OpenGray] at (3.20, 0.50) {\textbf{Stratum} $\cS_\sigma \subset \partial\overline{\cT(S)}$: $\bar{d}_e|_{\cS_\sigma} = d_e^{\mathrm{int}}$?};
+\end{scope}
+
+\draw[->, line width=2.0pt, draw=ProvedGreen] (-0.25, -1.95) -- (0.40, -1.95);
+
+\begin{scope}[shift={(0.8, -4.70)}]
+\draw[rounded corners=4pt, draw=ProvedGreen!65, fill=white, line width=0.9pt] (-0.4, -0.75) rectangle (6.9, 5.25);
+\node[font=\footnotesize\bfseries, text=ProvedGreen] at (3.25, 4.90) {AFTER (this paper)};
+
+\fill[PriorGreen!15] (0.3, 1.15) rectangle (6.3, 4.40);
+\draw[ProvedGreen!65, line width=0.7pt] (0.3, 1.15) rectangle (6.3, 4.40);
+\node[font=\scriptsize, text=ProvedGreen!85!black] at (0.85, 4.12) {$\cT(S)$};
+
+\draw[ProvedRed!55, line width=1.4pt, ->] (0.85, 3.68) -- (5.75, 3.68);
+\node[above, font=\scriptsize, text=ProvedRed!75!black] at (3.55, 3.71) {long earthquake: non-geodesic};
+
+\draw[ProvedGreen, line width=2.2pt, ->] (0.85, 2.85) -- (2.25, 2.85);
+\fill[ProvedGreen] (0.85, 2.85) circle (2.3pt);
+\node[right, align=left, font=\scriptsize\bfseries, text=ProvedGreen] at (2.40, 2.85) {explicit short left\\earthquake: $d_e$-geodesic\\on all $S_{g,n}$ (Thm.~\ref*{thm:q5})};
+
+\draw[OpenGray, dashed, line width=1.1pt] (0.95, 1.15) .. controls (2.35, 2.02) and (4.25, 2.02) .. (5.65, 1.15);
+\node[font=\scriptsize, text=OpenGray] at (3.30, 1.98) {global thick-part shortcut? (open)};
+
+\draw[ProvedGreen, line width=2.6pt] (0.3, 1.15) -- (6.3, 1.15);
+\fill[ProvedGreen] (0.95, 1.15) circle (2.5pt);
+\fill[ProvedGreen] (2.30, 1.15) circle (2.5pt);
+\fill[OpenGray] (5.65, 1.15) circle (2.3pt);
+\node[above left, font=\scriptsize, text=ProvedGreen!85!black, inner sep=2pt] at (0.95, 1.18) {$\bar{x}$};
+\node[above, font=\scriptsize, text=ProvedGreen!85!black, inner sep=2pt] at (2.30, 1.18) {$\bar{y}'$};
+\node[above right, font=\scriptsize, text=OpenGray, inner sep=2pt] at (5.65, 1.18) {$\bar{y}$};
+\draw[ProvedGreen!75!black, line width=1.0pt, decorate, decoration={brace, amplitude=3.5pt, mirror}] (0.95, 0.96) -- (2.30, 0.96);
+\node[align=center, font=\scriptsize\bfseries, text=ProvedGreen] at (1.50, 0.34) {local ambient geodesic\\($S_{1,2}$, Thm.~\ref*{thm:q4-local})};
+\node[align=center, font=\scriptsize\bfseries, text=ProvedGreen] at (5.05, 0.34) {exact inner metric\\$\bar{d}_e^{\mathrm{inner}}=d_e^{\mathrm{int}}$ (Thm.~\ref*{thm:q4-inner})};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{Overview of the main results of this paper compared with \cite{HOPP24}. \textbf{(a)}~The pointwise asymmetry ratio $R(x)=\max_{v\neq 0}\|-v\|_{e,x}/\|v\|_{e,x}$ along pinching families $\ell_\alpha(x_\varepsilon)=\varepsilon\to 0$: in the left pinching zone (formerly open ``?''), $R(x_\varepsilon)$ blows up at least as $\sqrt{1-\varepsilon^2}\arcosh(1/\varepsilon)\sim\log(2/\varepsilon)\to\infty$ on every finite-type $S_{g,n}$ (Theorem~\ref{thm:q1}); the prior pink band claiming ``$R(x)>1$ everywhere'' (\cite[Theorem~1.33]{HOPP24}, retained in AFTER for direct comparison) holds on generic surfaces $S_{g,n}\notin\{S_{1,1}, S_{0,4}\}$ (solid red) but is \emph{disproved} on the rectangular slice of $S_{1,1}$ and $S_{0,4}$ (dashed green), where $R(x)$ drops out of the band to $R(x)=1$ precisely on the $\Mod^+$-orbits of the square surfaces $S_{1,1}^{\square}$ and $S_{0,4}^{\square}$ (Theorem~\ref{thm:sym}; see also Figure~\ref{fig:disproofs}). \textbf{(b)}~Explicit short left earthquake segments are $d_e$-geodesics on every finite-type $\cT(S_{g,n})$ (Theorem~\ref{thm:q5}); on every boundary stratum $\cS_\sigma$, the induced inner path metric $\bar{d}_e^{\mathrm{inner}}$ of $\bar{d}_e|_{\cS_\sigma}$ coincides with $d_e^{\mathrm{int}}$ (Theorem~\ref{thm:q4-inner}), short stratum earthquakes on $S_{1,2}$ are locally ambient $\bar{d}_e$-geodesics (Theorem~\ref{thm:q4-local}), and global equality across distant thick parts of $\cS_\sigma$ remains open.}
+\label{fig:overview}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\small]
+\hypersetup{citecolor=.}
+
+\node[font=\small\bfseries] at (0.05, 8.68) {(a) Disproof of strict pointwise asymmetry (``$R(x)>1$ everywhere'', \cite[Theorem~1.33]{HOPP24}) $\longrightarrow$ Theorem~\ref*{thm:sym}};
+
+\begin{scope}[shift={(-7.4, 2.90)}]
+\draw[rounded corners=4pt, draw=OpenGray!55, fill=OpenGrayLight!35, line width=0.7pt] (-0.3, -0.68) rectangle (6.8, 5.45);
+\node[font=\footnotesize\bfseries, text=OpenGray] at (3.25, 5.10) {BEFORE \cite{HOPP24}};
+\node[font=\scriptsize, text=ProvedRed!85!black] at (3.25, 4.62) {claimed $B_e(x)\neq -B_e(x)$ at \emph{every} $x\in\cT(S)$};
+
+\begin{scope}[shift={(3.10, 2.40)}]
+\draw[->, OpenGray!75, line width=0.6pt] (-1.35, 0) -- (1.35, 0) node[right, font=\tiny, text=OpenGray] {$\partial_\ell$};
+\draw[->, OpenGray!75, line width=0.6pt] (0, -1.35) -- (0, 1.35) node[above, font=\tiny, text=OpenGray] {$\partial_\tau$};
+\fill[PriorRed!45, opacity=0.80]
+  (-0.760,0.042) -- (-0.741,-0.089) -- (-0.668,-0.235) -- (-0.520,-0.379) -- (-0.289,-0.489) -- (0.000,-0.532) -- (0.289,-0.489) -- (0.520,-0.379) -- (0.668,-0.235) -- (0.741,-0.089) -- (0.760,0.042) -- (0.748,0.152) -- (0.720,0.243) -- (0.685,0.317) -- (0.612,0.432) -- (0.494,0.578) -- (0.000,1.120) -- (-0.494,0.578) -- (-0.612,0.432) -- (-0.685,0.317) -- (-0.720,0.243) -- (-0.748,0.152) -- cycle;
+\draw[ProvedRed, line width=1.4pt]
+  (-0.760,0.042) -- (-0.741,-0.089) -- (-0.668,-0.235) -- (-0.520,-0.379) -- (-0.289,-0.489) -- (0.000,-0.532) -- (0.289,-0.489) -- (0.520,-0.379) -- (0.668,-0.235) -- (0.741,-0.089) -- (0.760,0.042) -- (0.748,0.152) -- (0.720,0.243) -- (0.685,0.317) -- (0.612,0.432) -- (0.494,0.578) -- (0.000,1.120) -- (-0.494,0.578) -- (-0.612,0.432) -- (-0.685,0.317) -- (-0.720,0.243) -- (-0.748,0.152) -- cycle;
+\draw[CurveBlue!85!black, dashed, line width=1.25pt]
+  (0.760,-0.042) -- (0.741,0.089) -- (0.668,0.235) -- (0.520,0.379) -- (0.289,0.489) -- (0.000,0.532) -- (-0.289,0.489) -- (-0.520,0.379) -- (-0.668,0.235) -- (-0.741,0.089) -- (-0.760,-0.042) -- (-0.748,-0.152) -- (-0.720,-0.243) -- (-0.685,-0.317) -- (-0.612,-0.432) -- (-0.494,-0.578) -- (0.000,-1.120) -- (0.494,-0.578) -- (0.612,-0.432) -- (0.685,-0.317) -- (0.720,-0.243) -- (0.748,-0.152) -- cycle;
+\fill[black] (0,0) circle (1.5pt);
+\node[anchor=west, font=\scriptsize\bfseries, text=ProvedRed] at (0.88, 0.92) {$B_e(x)$};
+\node[anchor=west, font=\scriptsize\bfseries, text=CurveBlue!85!black] at (0.88, -0.92) {$-B_e(x)$};
+\draw[ProvedRed, line width=0.8pt, ->] (0.85, 0.90) -- (0.38, 0.72);
+\draw[CurveBlue!85!black, line width=0.8pt, ->] (0.85, -0.90) -- (0.38, -0.72);
+\node[anchor=east, align=right, font=\scriptsize, text=OpenGray!90!black] at (-0.98, 0.78) {lopsided ball:\\pinched $S_{1,1}$\\($\ell_\alpha=0.50$)\\$R=2.11>1$};
+\end{scope}
+
+\node[align=center, font=\scriptsize, text=OpenGray] at (3.25, -0.08) {assumed no symmetric point exists on any $\cT(S_{g,n})$};
+\end{scope}
+
+\draw[->, line width=2.0pt, draw=ProvedGreen] (-0.32, 5.35) -- (0.34, 5.35);
+
+\begin{scope}[shift={(0.6, 2.90)}]
+\draw[rounded corners=4pt, draw=ProvedGreen!65, fill=white, line width=0.9pt] (-0.3, -0.68) rectangle (7.40, 5.45);
+\node[font=\footnotesize\bfseries, text=ProvedGreen] at (3.55, 5.10) {AFTER (this paper, Thm.~\ref*{thm:sym})};
+
+\begin{scope}[shift={(1.55, 3.24)}, scale=0.92]
+\draw[->, OpenGray!75, line width=0.6pt] (-1.22, 0) -- (1.22, 0) node[right, font=\tiny, text=OpenGray] {$\partial_\ell$};
+\draw[->, OpenGray!75, line width=0.6pt] (0, -1.18) -- (0, 1.24) node[above, font=\tiny, text=OpenGray] {$\partial_\tau$};
+\fill[PriorGreen!65]
+  (-0.920,0.000) -- (-0.779,-0.289) -- (-0.678,-0.463) -- (-0.493,-0.616) -- (0.000,-0.920) -- (0.493,-0.616) -- (0.678,-0.463) -- (0.779,-0.289) -- (0.920,0.000) -- (0.779,0.289) -- (0.678,0.463) -- (0.493,0.616) -- (0.000,0.920) -- (-0.493,0.616) -- (-0.678,0.463) -- (-0.779,0.289) -- cycle;
+\draw[ProvedGreen!90!black, line width=1.6pt]
+  (-0.920,0.000) -- (-0.779,-0.289) -- (-0.678,-0.463) -- (-0.493,-0.616) -- (0.000,-0.920) -- (0.493,-0.616) -- (0.678,-0.463) -- (0.779,-0.289) -- (0.920,0.000) -- (0.779,0.289) -- (0.678,0.463) -- (0.493,0.616) -- (0.000,0.920) -- (-0.493,0.616) -- (-0.678,0.463) -- (-0.779,0.289) -- cycle;
+\draw[black, dashed, line width=0.95pt]
+  (-0.920,0.000) -- (-0.779,-0.289) -- (-0.678,-0.463) -- (-0.493,-0.616) -- (0.000,-0.920) -- (0.493,-0.616) -- (0.678,-0.463) -- (0.779,-0.289) -- (0.920,0.000) -- (0.779,0.289) -- (0.678,0.463) -- (0.493,0.616) -- (0.000,0.920) -- (-0.493,0.616) -- (-0.678,0.463) -- (-0.779,0.289) -- cycle;
+\fill[black] (0,0) circle (1.5pt);
+\node[align=center, font=\scriptsize\bfseries, text=ProvedGreen!85!black] at (0.0, -1.42) {$B_e(i) = -B_e(i)$ ($R=1$)\\[-1pt]\tiny exact central symmetry};
+\end{scope}
+
+\begin{scope}[shift={(4.45, 3.88)}]
+\fill[PriorGreen!35] (-0.58,-0.58) rectangle (0.58,0.58);
+\draw[ProvedGreen!85!black, line width=1.1pt] (-0.58,-0.58) rectangle (0.58,0.58);
+\draw[ProvedGreen!85!black, line width=0.8pt, ->] (-0.12, 0.58) -- (0.12, 0.58);
+\draw[ProvedGreen!85!black, line width=0.8pt, ->] (-0.12, -0.58) -- (0.12, -0.58);
+\draw[ProvedGreen!85!black, line width=0.8pt, ->>] (0.58, -0.14) -- (0.58, 0.14);
+\draw[ProvedGreen!85!black, line width=0.8pt, ->>] (-0.58, -0.14) -- (-0.58, 0.14);
+\draw[CurveBlue, line width=0.95pt, ->] (0.30, 0.0) arc (0:90:0.30);
+\node[font=\tiny\bfseries, text=CurveBlue] at (-0.28, 0.30) {$90^\circ$};
+\fill[white] (0,0) circle (2.5pt);
+\draw[ProvedRed, line width=0.9pt] (0,0) circle (2.5pt);
+\node[anchor=west, align=left, font=\scriptsize] at (0.72, 0.0) {\textbf{Square $S_{1,1}^{\square}$}\\$g: z\mapsto iz$\\$dg_* = -I$};
+\end{scope}
+
+\begin{scope}[shift={(4.45, 2.25)}]
+\fill[PriorGreen!30] (0,0) circle (0.58);
+\draw[ProvedGreen!85!black, line width=1.1pt] (0,0) circle (0.58);
+\draw[ProvedGreen!65, dashed, line width=0.6pt] (-0.58,0) arc (180:360:0.58 and 0.18);
+\draw[ProvedGreen!40, dotted, line width=0.6pt] (0.58,0) arc (0:180:0.58 and 0.18);
+\draw[CurveBlue, line width=0.95pt, ->] (0.28, 0.0) arc (0:90:0.28);
+\node[font=\tiny\bfseries, text=CurveBlue] at (-0.24, 0.24) {$90^\circ$};
+\foreach \ang in {0,90,180,270}{
+  \fill[white] (\ang:0.58) circle (2.4pt);
+  \draw[ProvedRed, line width=0.9pt] (\ang:0.58) circle (2.4pt);
+}
+\node[anchor=west, align=left, font=\scriptsize] at (0.72, 0.0) {\textbf{Square $S_{0,4}^{\square}$}\\$\widehat{\CC}\setminus\{\pm 1,\pm i\}$\\$dg_* = -I$};
+\end{scope}
+
+\node[draw=ProvedRed, fill=PriorRed!22, rounded corners=2.8pt, line width=0.95pt, inner sep=4.0pt, text width=7.08cm, align=center, font=\scriptsize, text=ProvedRed!90!black] at (3.55, 0.44) {\textbf{DISPROVED (``$R>1$ everywhere''):} $R(x)=1$ ($B_e=-B_e$) iff $x \in \Mod^+\!\cdot\!\{S_{1,1}^{\square},\, S_{0,4}^{\square}\}$\\[-1pt]\tiny (every other point and every other surface $S_{g,n}\notin\{S_{1,1}, S_{0,4}\}$ has $R(x)>1$ confirmed)};
+\end{scope}
+
+\node[font=\small\bfseries] at (0.05, 1.55) {(b) Disproof of isometry group and ineffective kernel (\cite[Theorem~1.10]{HOPP24}) $\longrightarrow$ Theorem~\ref*{thm:isom}};
+
+\begin{scope}[shift={(-7.4, -4.85)}]
+\draw[rounded corners=4pt, draw=OpenGray!55, fill=OpenGrayLight!35, line width=0.7pt] (-0.3, -0.30) rectangle (6.8, 6.08);
+\node[font=\footnotesize\bfseries, text=OpenGray] at (3.25, 5.72) {BEFORE \cite{HOPP24}};
+
+\node[draw=ProvedRed!65, fill=PriorRed!55, rounded corners=3pt, line width=0.8pt, text width=6.05cm, align=center, inner sep=6pt, font=\scriptsize, text=ProvedRed!85!black] at (3.25, 4.05) {\textbf{claimed: $\Isom(\cT(S), d_e) = \Mod^{\pm}(S)/K$}\\[4pt]stated that orientation-reversing maps $\Mod^-$\\act as isometries alongside $\Mod^+$};
+
+\node[draw=ProvedRed!60, fill=PriorRed!35, rounded corners=3pt, line width=0.75pt, text width=6.05cm, align=center, inner sep=6pt, font=\scriptsize, text=ProvedRed!85!black] at (3.25, 1.48) {\textbf{claimed nontrivial kernel $K$ on:}\\[5pt]
+  $S_{0,4}, \quad S_{0,5}, \quad S_{1,1}, \quad S_{2,0}$\\[4pt]
+  \tiny ($S_{0,5}$ listed as nontrivial; $S_{1,2}$ omitted)};
+\end{scope}
+
+\draw[->, line width=2.0pt, draw=ProvedGreen] (-0.32, -2.10) -- (0.34, -2.10);
+
+\begin{scope}[shift={(0.6, -4.85)}]
+\draw[rounded corners=4pt, draw=ProvedGreen!65, fill=white, line width=0.9pt] (-0.3, -0.30) rectangle (7.40, 6.08);
+\node[font=\footnotesize\bfseries, text=ProvedGreen] at (3.55, 5.72) {AFTER (this paper, Thm.~\ref*{thm:isom})};
+
+\begin{scope}[shift={(0.0, 2.86)}]
+\fill[PriorGreen!24] (0.12, 1.05) .. controls (0.68, 1.24) and (1.32, 1.24) .. (1.88, 1.05)
+  -- (1.88, 2.02) .. controls (1.32, 1.83) and (0.68, 1.83) .. (0.12, 2.02) -- cycle;
+\draw[ProvedGreen!85!black, line width=0.9pt] (0.12, 1.05) .. controls (0.68, 1.24) and (1.32, 1.24) .. (1.88, 1.05);
+\draw[ProvedGreen!85!black, line width=0.9pt] (0.12, 2.02) .. controls (0.68, 1.83) and (1.32, 1.83) .. (1.88, 2.02);
+\draw[ProvedGreen!85!black, line width=0.7pt] (0.12, 1.535) ellipse (0.13 and 0.485);
+\draw[ProvedGreen!85!black, line width=0.7pt] (1.88, 1.535) ellipse (0.13 and 0.485);
+\draw[CurveBlue, line width=1.1pt] (1.00, 1.19) arc (-90:90:0.10 and 0.345);
+\draw[CurveBlue, dashed, line width=0.7pt] (1.00, 1.88) arc (90:270:0.10 and 0.345);
+\draw[ProvedGreen!90!black, line width=1.25pt, ->] (1.26, 1.70) -- (1.26, 1.36);
+\draw[ProvedGreen!90!black, line width=1.25pt, ->] (0.74, 1.36) -- (0.74, 1.70);
+\node[align=center, font=\tiny\bfseries, text=ProvedGreen!85!black] at (1.00, 2.26) {left EQ ($x\xrightarrow{d_e} y$)};
+
+\draw[OpenGray, dashed, line width=0.95pt] (2.68, 1.05) -- (2.68, 2.02);
+\draw[ProvedRed, line width=0.9pt, <->] (2.22, 1.76) -- (3.14, 1.76);
+\node[fill=white, inner sep=1.2pt, align=center, font=\tiny\bfseries, text=ProvedRed] at (2.68, 1.32) {mirror\\[-1pt]$\iota\in\Mod^-$};
+
+\fill[PriorRed!28] (3.48, 1.05) .. controls (4.04, 1.24) and (4.68, 1.24) .. (5.24, 1.05)
+  -- (5.24, 2.02) .. controls (4.68, 1.83) and (4.04, 1.83) .. (3.48, 2.02) -- cycle;
+\draw[ProvedRed!85!black, line width=0.9pt] (3.48, 1.05) .. controls (4.04, 1.24) and (4.68, 1.24) .. (5.24, 1.05);
+\draw[ProvedRed!85!black, line width=0.9pt] (3.48, 2.02) .. controls (4.04, 1.83) and (4.68, 1.83) .. (5.24, 2.02);
+\draw[ProvedRed!85!black, line width=0.7pt] (3.48, 1.535) ellipse (0.13 and 0.485);
+\draw[ProvedRed!85!black, line width=0.7pt] (5.24, 1.535) ellipse (0.13 and 0.485);
+\draw[CurveBlue, line width=1.1pt] (4.36, 1.19) arc (-90:90:0.10 and 0.345);
+\draw[CurveBlue, dashed, line width=0.7pt] (4.36, 1.88) arc (90:270:0.10 and 0.345);
+\draw[ProvedRed, line width=1.25pt, ->] (4.62, 1.36) -- (4.62, 1.70);
+\draw[ProvedRed, line width=1.25pt, ->] (4.10, 1.70) -- (4.10, 1.36);
+\node[align=center, font=\tiny\bfseries, text=ProvedRed!85!black] at (4.26, 2.26) {right EQ ($\iota^*x\xleftarrow{d_e}\iota^*y$)};
+
+\node[draw=ProvedGreen!80, fill=PriorGreen!35, rounded corners=2pt, inner sep=2.5pt, align=center, font=\tiny, text=ProvedGreen!90!black] at (6.46, 1.54) {\textbf{Actual}\\$\Isom =$\\$\Mod^+/K_S$};
+
+\node[draw=ProvedRed, fill=PriorRed!22, rounded corners=2.5pt, line width=0.85pt, inner sep=3.2pt, text width=7.08cm, align=center, font=\scriptsize, text=ProvedRed!90!black] at (3.55, 0.22) {\textbf{DISPROVED ($\Mod^-$):} mirror flips left $\leftrightarrow$ right, so $d_e(\iota^*x,\iota^*y)=d_e(y,x)\neq d_e(x,y)$ (anti-isometries only)};
+\end{scope}
+
+\draw[rounded corners=3pt, draw=ProvedGreen!75, fill=PriorGreen!15, line width=0.75pt] (-0.10, -0.05) rectangle (4.86, 2.38);
+\node[font=\scriptsize\bfseries, text=ProvedGreen!85!black] at (2.38, 2.13) {Exact nontrivial $K_S$ (all $4$)};
+
+\begin{scope}[shift={(0.48, 1.14)}]
+\fill[white] (0,0) circle (0.35);
+\draw[ProvedGreen!85!black, line width=0.85pt] (0,0) circle (0.35);
+\foreach \a in {35,145,215,325}{ \fill[ProvedGreen!85!black] (\a:0.19) circle (1.5pt); }
+\node[font=\scriptsize\bfseries, text=ProvedGreen!90!black] at (0, -0.56) {$S_{0,4}$};
+\node[font=\tiny, text=OpenGray!90!black] at (0, -0.82) {$V_4$};
+\end{scope}
+
+\begin{scope}[shift={(1.58, 1.14)}]
+\fill[white] (0,0) ellipse (0.42 and 0.27);
+\draw[ProvedGreen!85!black, line width=0.85pt] (0,0) ellipse (0.42 and 0.27);
+\draw[ProvedGreen!85!black, line width=0.75pt] (-0.15, 0.03) .. controls (-0.07, -0.07) and (0.07, -0.07) .. (0.15, 0.03);
+\draw[ProvedGreen!85!black, line width=0.75pt] (-0.11, 0.00) .. controls (-0.05, 0.06) and (0.05, 0.06) .. (0.11, 0.00);
+\draw[CurveBlue, dashed, line width=0.65pt] (-0.49, 0) -- (0.49, 0);
+\fill[ProvedRed] (0.30, 0) circle (1.6pt);
+\node[font=\scriptsize\bfseries, text=ProvedGreen!90!black] at (0, -0.56) {$S_{1,1}$};
+\node[font=\tiny, text=OpenGray!90!black] at (0, -0.82) {$\ZZ/2$};
+\end{scope}
+
+\begin{scope}[shift={(2.86, 1.14)}]
+\draw[ProvedGreen, fill=PriorGreen!40, rounded corners=3pt, line width=0.85pt] (-0.64, -1.06) rectangle (0.64, 0.62);
+\fill[white] (0,0.09) ellipse (0.42 and 0.26);
+\draw[ProvedGreen!90!black, line width=0.95pt] (0,0.09) ellipse (0.42 and 0.26);
+\draw[ProvedGreen!90!black, line width=0.75pt] (-0.15, 0.12) .. controls (-0.07, 0.02) and (0.07, 0.02) .. (0.15, 0.12);
+\draw[ProvedGreen!90!black, line width=0.75pt] (-0.11, 0.09) .. controls (-0.05, 0.15) and (0.05, 0.15) .. (0.11, 0.09);
+\draw[CurveBlue, dashed, line width=0.7pt] (-0.48, 0.09) -- (0.48, 0.09);
+\fill[ProvedRed] (0.25, 0.23) circle (1.5pt);
+\fill[ProvedRed] (0.25, -0.05) circle (1.5pt);
+\draw[CurveBlue, line width=0.55pt, <->] (0.33, -0.02) .. controls (0.42, 0.09) .. (0.33, 0.20);
+\node[font=\scriptsize\bfseries, text=ProvedGreen!90!black] at (0, -0.44) {$S_{1,2}$};
+\node[font=\tiny\bfseries, text=ProvedGreen!85!black] at (0, -0.69) {$\ZZ/2$};
+\node[font=\tiny\bfseries, text=ProvedGreen!85!black] at (0, -0.92) {(added!)};
+\end{scope}
+
+\begin{scope}[shift={(4.16, 1.14)}]
+\fill[white] (-0.21,0) ellipse (0.27 and 0.24) (0.21,0) ellipse (0.27 and 0.24);
+\draw[ProvedGreen!85!black, line width=0.85pt] (-0.48,0) .. controls (-0.48,0.27) and (-0.10,0.27) .. (0,0.15)
+  .. controls (0.10,0.27) and (0.48,0.27) .. (0.48,0)
+  .. controls (0.48,-0.27) and (0.10,-0.27) .. (0,-0.15)
+  .. controls (-0.10,-0.27) and (-0.48,-0.27) .. (-0.48,0);
+\draw[ProvedGreen!85!black, line width=0.7pt] (-0.30,0.02) .. controls (-0.25,-0.05) and (-0.15,-0.05) .. (-0.09,0.02);
+\draw[ProvedGreen!85!black, line width=0.7pt] (-0.27,0.00) .. controls (-0.23,0.05) and (-0.17,0.05) .. (-0.12,0.00);
+\draw[ProvedGreen!85!black, line width=0.7pt] (0.09,0.02) .. controls (0.15,-0.05) and (0.25,-0.05) .. (0.30,0.02);
+\draw[ProvedGreen!85!black, line width=0.7pt] (0.12,0.00) .. controls (0.17,0.05) and (0.23,0.05) .. (0.27,0.00);
+\draw[CurveBlue, dashed, line width=0.65pt] (-0.54, 0) -- (0.54, 0);
+\node[font=\scriptsize\bfseries, text=ProvedGreen!90!black] at (0, -0.56) {$S_{2,0}$};
+\node[font=\tiny, text=OpenGray!90!black] at (0, -0.82) {$\ZZ/2$};
+\end{scope}
+
+\draw[rounded corners=3pt, draw=ProvedRed, fill=PriorRed!24, line width=0.9pt] (5.04, -0.05) rectangle (7.22, 2.38);
+\node[font=\scriptsize\bfseries, text=ProvedRed] at (6.13, 2.13) {DISPROVED};
+\begin{scope}[shift={(6.13, 1.32)}]
+\fill[white] (0,0) circle (0.35);
+\draw[ProvedRed!80!black, line width=0.85pt] (0,0) circle (0.35);
+\foreach \a in {18,90,162,234,306}{ \fill[ProvedRed!85!black] (\a:0.20) circle (1.5pt); }
+\draw[ProvedRed, line width=1.6pt] (-0.39,-0.39) -- (0.39,0.39) (-0.39,0.39) -- (0.39,-0.39);
+\node[font=\scriptsize\bfseries, text=ProvedRed!90!black] at (0, -0.60) {$S_{0,5}$: $K=\{1\}$};
+\node[align=center, font=\tiny, text=ProvedRed!85!black] at (0, -0.98) {no universal\\[-1pt]involution};
+\end{scope}
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{Geometric before-and-after summary of the two theorems in \cite{HOPP24} disproved and corrected in this paper (Section~\ref{sec:sym}). \textbf{(a)}~Exact computed $2$-dimensional earthquake unit balls $B_e(x)\subset T_x\cT(S_{1,1})$ (normalized linear Fenchel--Nielsen coordinates) overlaid with $-B_e(x)$: \cite[Theorem~1.33]{HOPP24} claimed $B_e(x)\neq -B_e(x)$ everywhere (illustrated at pinched $S_{1,1}$, $\ell_\alpha=0.50$, $R=2.11$), but at the square punctured torus $S_{1,1}^{\square}$ ($\ell_\alpha=2\arsinh(1)$, $\tau=0$) the $90^\circ$ conformal automorphism $g:z\mapsto iz$ induces $dg_*=-I$ and $B_e(i)=-B_e(i)$ identically ($R=1$); the square $4$-punctured sphere $S_{0,4}^{\square}$ is the unique second orbit (Theorem~\ref{thm:sym}). \textbf{(b)}~An orientation-reversing mirror $\iota\in\Mod^-$ reverses left earthquakes into right earthquakes, so $d_e(\iota^*x,\iota^*y)=d_e(y,x)\neq d_e(x,y)$ (anti-isometries, not isometries); and the exact ineffective kernel $K_S$ is nontrivial precisely on $S_{0,4}$ ($V_4$) and $S_{1,1}, S_{1,2}, S_{2,0}$ ($\ZZ/2$), disproving the claimed nontrivial kernel on $S_{0,5}$ (Theorem~\ref{thm:isom}).}
+\label{fig:disproofs}
+\end{figure}
+
+\subsection{Main results}\label{subsec:main-results}
+
+Throughout, $S = S_{g,n}$ denotes a connected orientable hyperbolic surface of finite topological type with genus $g \ge 0$, $n \ge 0$ punctures, and complexity $N := 3g - 3 + n \ge 1$ (equivalently $\dim_{\RR}\cT(S) = 2N = 6g - 6 + 2n \ge 2$). Let $d_e$ be Thurston's left earthquake metric on $\cT(S)$, $d_e^\#(x,y):=d_e(y,x)$ the right earthquake metric, and $\bar{d}_e$ the unique continuous extension of $d_e$ to the Weil--Petersson augmented Teichm\"uller space $\overline{\cT(S)}$. Figure~\ref{fig:overview}, Figure~\ref{fig:disproofs}, and Table~\ref{tab:comparison} summarize our main results against the prior state of the art in \cite{HOPP24}.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of prior knowledge \cite{HOPP24} and the results proved in this paper across every finite-type hyperbolic surface $S=S_{g,n}$ ($6g-6+2n\ge 2$).}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+\textbf{Problem \cite{HOPP24}} & \textbf{Before} & \textbf{After (this paper)} \\
+\midrule
+Bi-Lipschitz equivalence of $d_e, d_e^\#$ (Q1.36) & Homeomorphic and quasi-isometric; bi-Lipschitz equivalence open; no direct proof of $d_e\neq d_e^\#$. & \textbf{No (all $S_{g,n}$):} $\|-\vfield_{x_\varepsilon}(\alpha)\|_e/\|\vfield_{x_\varepsilon}(\alpha)\|_e \ge \sqrt{1-\varepsilon^2}\arcosh(1/\varepsilon)\sim\log(2/\varepsilon)\to\infty$ (Thm.~\ref{thm:q1}). \\
+Explicit \& short earthquake geodesics (Q1.13, Q1.14) & Long earthquakes non-geodesic (Thm.~1.12); no explicit $d_e$-geodesic known on any $S_{g,n}$. & \textbf{Yes (all $S_{g,n}$):} explicit short single-curve ($S_{1,1}, S_{0,4}$) and thin-part pants-decomposition multi-curve (all $S_{g,n}$) left earthquake $d_e$-geodesics via flat-face calibration (Thm.~\ref{thm:q5}). \\
+Reversed geodesics (Q1.15) & Completely open whether a reversed geodesic can be a geodesic. & Long near-cusp segments and all rays on $\{\tau=0\}\subset\cT(S_{1,1})$ fail in both directions; involution criterion (Prop.~\ref{prop:q5b}); general case open. \\
+Boundary strata metric $\bar{d}_e|_{\cS_\sigma}$ (Q1.26) & Completion strata identified with $\cT(S\setminus\sigma)$; metric comparison open. & Exact infinitesimal \& induced inner-path-metric coincidence on all $\cS_\sigma$ (Thm.~\ref{thm:q4-inner}); local ambient $\bar{d}_e$-geodesicity on $S_{1,2}$ (Thm.~\ref{thm:q4-local}); Fenchel--Nielsen retraction non-Lipschitz (Thm.~\ref{thm:fn-blowup}); global thick-part equality open. \\
+Isometry group (Thm.~1.10) & Stated as $\Mod^\pm(S)$ (modulo hyperelliptic involution for $S_{0,4}, S_{0,5}, S_{1,1}, S_{2,0}$). & \textbf{Disproved \& corrected:} $\Isom(\cT(S),d_e)=\Mod^+(S)/K_S$ with $K_{S_{1,1}}=K_{S_{1,2}}=K_{S_{2,0}}=\ZZ/2$, $K_{S_{0,4}}=V_4$, trivial otherwise (incl.\ $S_{0,5}$); $\Mod^\pm\setminus\Mod^+$ are anti-isometries (Thm.~\ref{thm:isom}). \\
+Pointwise norm asymmetry (Thm.~1.33) & Claimed $\|\cdot\|_{e,x}$ is strictly asymmetric at every $x\in\cT(S)$. & \textbf{Disproved \& corrected:} $\|\cdot\|_{e,x}$ and $\|\cdot\|_{\mathrm{Th},x}$ are symmetric iff $x$ lies in the $\Mod^+$-orbit of the square $S_{1,1}$ or square $S_{0,4}$ (Thm.~\ref{thm:sym}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our first theorem answers \cite[Question~1.36]{HOPP24} in the negative on every finite-type hyperbolic surface, and at the same time supplies the direct elementary proof of metric asymmetry $d_e \neq d_e^\#$ asked for in the remark following \cite[Corollary~1.34]{HOPP24}. (As fixed in Section~\ref{sec:prelim}, $\cS(S)$ denotes the set of isotopy classes of essential non-peripheral simple closed curves on $S$, $\vfield_x(\alpha)$ is the unit-speed left earthquake tangent vector along $\alpha$, and $E_{t\lambda}$ is the left earthquake flow.)
+
+\begin{theorem}[Quantitative non-reversibility]\label{thm:q1}
+Let $S = S_{g,n}$ be any finite-type hyperbolic surface (closed or punctured) with $6g - 6 + 2n \ge 2$.
+\begin{enumerate}
+\item For every essential simple closed curve $\alpha \in \cS(S)$, pants decomposition $\cP = \{\alpha, \beta_2, \dots, \beta_N\}$, and pinching family $x_\varepsilon \in \cT(S)$ with $\ell_\alpha(x_\varepsilon) = \varepsilon$, fixed complementary coordinates $x_{\mathrm{comp}} := (\ell_{\beta_j}, \tau_{\beta_j})_{j=2}^N$, and arbitrary twist $\tau_\alpha(x_\varepsilon) \in \RR$, there exists $\varepsilon_0 = \varepsilon_0(S,\alpha,\cP,x_{\mathrm{comp}}) \in (0, 1/10)$ such that for all $\varepsilon \in (0, \varepsilon_0]$,
+\begin{equation}\label{eq:q1-blowup}
+\frac{\|-\vfield_{x_\varepsilon}(\alpha)\|_{e,x_\varepsilon}}{\|\vfield_{x_\varepsilon}(\alpha)\|_{e,x_\varepsilon}} \;\ge\; \sqrt{1 - \varepsilon^2}\,\arcosh\!\left(\frac{1}{\varepsilon}\right) \;\sim\; \log\!\left(\frac{2}{\varepsilon}\right) \;\longrightarrow\; +\infty \qquad (\varepsilon \to 0^+).
+\end{equation}
+\item Consequently, the identity map $\id : (\cT(S), d_e) \to (\cT(S), d_e^\#)$ is not bi-Lipschitz:
+\[
+\sup_{x \neq y \in \cT(S)} \frac{d_e(y, x)}{d_e(x, y)} \;=\; +\infty.
+\]
+\end{enumerate}
+\end{theorem}
+
+In contrast to the non-reversibility of the identity map, every orientation-reversing mapping class $\iota \in \Mod^\pm(S) \setminus \Mod^+(S)$ induces a global anti-isometry $d_e(\iota^* x, \iota^* y) = d_e(y, x)$, so the metric spaces $(\cT(S), d_e)$ and $(\cT(S), d_e^\#)$ are globally isometric (Theorem~\ref{thm:isom}).
+
+Our second theorem resolves \cite[Questions~1.13 and~1.14]{HOPP24} affirmatively on every finite-type hyperbolic surface, providing the first explicit coordinate descriptions of $d_e$-geodesic segments and showing that explicit short left earthquake segments (single-curve from every basepoint on $S_{1,1}, S_{0,4}$, and thin-part full-pants multi-curve on general $S_{g,n}$) are genuinely minimizing geodesics.
+
+\begin{theorem}[Explicit short earthquake geodesics]\label{thm:q5}
+Let $S = S_{g,n}$ be any finite-type hyperbolic surface with $N = 3g - 3 + n \ge 1$.
+\begin{enumerate}
+\item If $S = S_{1,1}$ or $S = S_{0,4}$, then for every $x_0 = (\ell_0, \tau_0) \in \cT(S)$ and every $\gamma \in \cS(S)$, there exists $T_0(\ell_0) > 0$ depending only on $\ell_0$ such that for all $0 < T \le T_0(\ell_0)$, the left earthquake segment $\sigma_0(t) = E_{t\gamma}(x_0) = (\ell_0, \tau_0 + t)$ ($t \in [0, T]$) is a $d_e$-geodesic in $\cT(S)$.
+\item For arbitrary finite-type $S = S_{g,n}$ ($N \ge 1$), every pants decomposition $\cP = \{\gamma_1, \dots, \gamma_N\}$, and every positive weight vector $c = (c_1, \dots, c_N) \in \RR_{>0}^N$, there exist points $x_0 = (\ell_0, 0, \dots, \ell_0, 0) \in \cT(S)$ (in orthogeodesic-seam Fenchel--Nielsen coordinates, Section~\ref{sec:prelim}, for all sufficiently small $\ell_0 > 0$) and $T_0 = T_0(x_0, c) > 0$ such that for all $0 < T \le T_0$, the explicit multi-curve left earthquake segment
+\[
+\sigma_0(t) \;=\; E_{t(c_1\gamma_1 + \cdots + c_N\gamma_N)}(x_0) \;=\; (\ell_0, c_1 t, \dots, \ell_0, c_N t) \qquad (t \in [0, T])
+\]
+is a $d_e$-geodesic in $\cT(S)$.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:q5} constructs an explicit symplectic calibration $\Phi$ whose Wolpert Hamiltonian vector field lies inside a positive-width flat face of the Thurston unit ball $B_{\mathrm{Th}}(x)$, established on $S_{1,1}$ and $S_{0,4}$ via Penner shear coordinates and the common unbranched cover $S_{1,4}$ (Lemma~\ref{lem:flat-face}), and on general $S_{g,n}$ via a closed-form pants-shear radial-derivative $2^N$-hypercube inclusion (Lemma~\ref{lem:pants-offset}). For \cite[Question~1.15]{HOPP24} (whether a reversed geodesic can remain a geodesic), Proposition~\ref{prop:q5b} rules out all sufficiently long segments near either cusp (and all rays) along the rectangular axis $\{\tau = 0\} \subset \cT(S_{1,1})$ in both directions while recording a sufficient orientation-preserving involution criterion.
+
+Next we turn to \cite[Question~1.26]{HOPP24} on the metric induced by $\bar{d}_e$ on a Weil--Petersson boundary stratum $\cS_\sigma \cong \cT(S \setminus \sigma) = \prod_{j=1}^m \cT(\Sigma_j) \subset \partial\overline{\cT(S)}$ associated with a nonempty disjoint multicurve $\sigma = \{\alpha_1, \dots, \alpha_k\}$. Writing $d_e^{\mathrm{int}}((x_j),(y_j)) := \sum_{j=1}^m d_{e,\Sigma_j}(x_j,y_j)$ for the intrinsic $\ell^1$-sum earthquake metric on $\cS_\sigma$ (Proposition~\ref{prop:stratum-upper}), we prove exact infinitesimal and inner-path-metric coincidence on every stratum, local ambient geodesicity on $S_{1,2}$, and the failure of Lipschitz retraction.
+
+\begin{theorem}[Infinitesimal and induced inner-metric coincidence on boundary strata]\label{thm:q4-inner}
+Let $S = S_{g,n}$ have $N \ge 2$ and let $\cS_\sigma \subset \partial\overline{\cT(S)}$ be any boundary stratum of arbitrary codimension $k = |\sigma| \ge 1$.
+\begin{enumerate}
+\item For every $\bar{x} \in \cS_\sigma$ and every $C^1$ curve $c : [0, \delta] \to \cS_\sigma$ with $c(0) = \bar{x}$ and $c'(0) = v$,
+\[
+\lim_{t \to 0^+} \frac{\bar{d}_e(\bar{x}, c(t))}{t} \;=\; \|v\|_{e,\bar{x}}^{\mathrm{int}}.
+\]
+\item The induced inner (path) metric of $\bar{d}_e|_{\cS_\sigma}$ coincides with $d_e^{\mathrm{int}}$ on $\cS_\sigma$.
+\item Moreover, $\bar{d}_e|_{\cS_\sigma}$ and $d_e^{\mathrm{int}}$ are quasi-isometric and uniformly equivalent at small scales (Proposition~\ref{prop:q4-coarse}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Local ambient geodesicity of short stratum earthquakes]\label{thm:q4-local}
+On $S = S_{1,2}$ with separating curve $\alpha$ ($\cS_\alpha \cong \cT(S_{1,1})$), for every $\bar{x} = (\ell_0, \tau_0) \in \cS_\alpha$ and every $\beta \in \cS(S_{1,1})$, there exists $T_1(\bar{x}, \beta) > 0$ such that for all $0 < T \le T_1(\bar{x}, \beta)$,
+\[
+\bar{d}_e\big(\bar{x}, E_{T\beta}(\bar{x})\big) \;=\; d_e^{\mathrm{int}}\big(\bar{x}, E_{T\beta}(\bar{x})\big) \;=\; T\ell_0.
+\]
+\end{theorem}
+
+By contrast, the naive Fenchel--Nielsen projection $\Pi_{\mathrm{FN}} : (\cT(S_{1,2}), d_e) \to (\cT(S_{1,1}), d_e^{\mathrm{int}})$ is not Lipschitz (Theorem~\ref{thm:fn-blowup}), and whether macroscopic thick-part excursions can ever produce $\bar{d}_e(\bar{x}, \bar{y}) < d_e^{\mathrm{int}}(\bar{x}, \bar{y})$ for distant points on $\cS_\sigma$ remains open (Section~\ref{sec:discussion}).
+
+Finally, we disprove and correct two theorems in \cite{HOPP24}: \cite[Theorem~1.10]{HOPP24} on mapping class group rigidity and \cite[Theorem~1.33]{HOPP24} on strict pointwise asymmetry of $\|\cdot\|_e$ (Figure~\ref{fig:disproofs}).
+
+\begin{theorem}[Exact isometry and anti-isometry group]\label{thm:isom}
+For every finite-type hyperbolic surface $S = S_{g,n}$ with $6g - 6 + 2n \ge 2$:
+\begin{enumerate}
+\item The isometry group of $(\cT(S), d_e)$ is $\Isom(\cT(S), d_e) = \Mod^+(S)/K_S$, where the kernel $K_S := \ker(\Mod^+(S) \to \Aut(\cT(S)))$ is given by
+\[
+K_S \;=\; \begin{cases}
+\ZZ/2\ZZ & \text{if } S \in \{S_{1,1},\, S_{1,2},\, S_{2,0}\}, \\
+V_4 \cong \ZZ/2\ZZ \times \ZZ/2\ZZ & \text{if } S = S_{0,4}, \\
+\{1\} & \text{otherwise (including } S_{0,5}\text{).}
+\end{cases}
+\]
+\item Every orientation-reversing mapping class $\iota \in \Mod^\pm(S) \setminus \Mod^+(S)$ induces a global anti-isometry $d_e(\iota^* x, \iota^* y) = d_e(y, x)$ and is not an isometry. The full group of isometries and anti-isometries of $(\cT(S), d_e)$ is $\Mod^\pm(S)/K_S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete classification of symmetric norm points]\label{thm:sym}
+Let $S = S_{g,n}$ be any finite-type hyperbolic surface ($6g - 6 + 2n \ge 2$) and $x \in \cT(S)$. The following are equivalent:
+\begin{enumerate}
+\item The earthquake norm $\|\cdot\|_{e,x}$ is symmetric ($\|-v\|_{e,x} = \|v\|_{e,x}$ for all $v \in T_x\cT(S)$).
+\item The Thurston norm $\|\cdot\|_{\mathrm{Th},x}$ is symmetric ($\|-w\|_{\mathrm{Th},x} = \|w\|_{\mathrm{Th},x}$ for all $w \in T_x\cT(S)$).
+\item There exists $g \in \Mod^+(S)$ fixing $x$ with $dg_* = -I$ on $T_x\cT(S)$.
+\item Either $S = S_{1,1}$ and $x$ lies in the $\Mod^+(S_{1,1})$-orbit of the square punctured torus (modular parameter $i \in \HH$, $\ell_\alpha = 2\arsinh(1)$, twist $\tau = 0$), or $S = S_{0,4}$ and $x$ lies in the $\Mod^+(S_{0,4})$-orbit of the square $4$-punctured sphere ($\widehat{\CC} \setminus \{\pm 1, \pm i\}$).
+\end{enumerate}
+\end{theorem}
+
+In \cite[Theorem~1.33]{HOPP24}, the proof assumed that the quotient orbifold $(S,x)/\langle g\rangle$ of a symmetric point always admits a nontrivial Teichm\"uller deformation; Theorem~\ref{thm:sym} shows via Riemann--Hurwitz that this fails precisely for the rigid triangle orbifolds $(0; 2, 4, \infty)$ (square $S_{1,1}$) and $(0; 4, 4, \infty)$ / $(0; \infty, \infty, \infty)$ (square $S_{0,4}$).
+
+\subsection*{Organization of the paper}
+Section~\ref{sec:prelim} fixes notation, Wolpert--Thurston duality, and the three results invoked from the companion paper \cite{Goel26A}. Section~\ref{sec:q1} proves Theorem~\ref{thm:q1} on quantitative non-reversibility. Section~\ref{sec:q5} establishes the Penner-shear flat-face theorem, proves Theorem~\ref{thm:q5} on explicit short earthquake geodesics, and proves Proposition~\ref{prop:q5b} on reversed-geodesic obstructions. Section~\ref{sec:q4} develops the boundary-stratum theory, proving Theorems~\ref{thm:q4-inner}, \ref{thm:fn-blowup}, and \ref{thm:q4-local}. Section~\ref{sec:sym} proves Theorems~\ref{thm:isom} and \ref{thm:sym} on the exact isometry group and symmetric norm points. Section~\ref{sec:discussion} discusses the remaining open questions and directions.
+
+\section{Preliminaries and Standing Conventions}\label{sec:prelim}
+
+Let $S = S_{g,n}$ be a connected orientable hyperbolic surface of finite type with $N = 3g - 3 + n \ge 1$. Write $\cS(S)$ for the set of isotopy classes of essential non-peripheral simple closed curves on $S$, $\cML(S)$ for the space of compactly supported measured geodesic laminations on $S$, and $\Mod^+(S)$ (respectively $\Mod^\pm(S)$) for the orientation-preserving (respectively extended) mapping class group allowing puncture permutations.
+
+\subsection{Fenchel--Nielsen coordinates, Wolpert's form, and infinitesimal duality}
+Given a pants decomposition $\cP = \{\gamma_1, \dots, \gamma_N\}$ of $S$, we use \emph{left} Fenchel--Nielsen coordinates $(\ell_1, \tau_1, \dots, \ell_N, \tau_N) \in (\RR_{>0} \times \RR)^N$, with zero twist ($\tau_j = 0$) fixed by aligning the orthogeodesic seam footpoints of the adjacent pair(s) of pants along each cuff $\gamma_j$ (so on $S_{1,1}$ the locus $\{\tau = 0\}$ is the rectangular torus axis), and normalized so that the unit-speed left earthquake along $\gamma_j$ has tangent vector $\vfield_x(\gamma_j) = +\partial/\partial\tau_j$ (so $E_{t\gamma_j}(\ell_j, \tau_j) = (\ell_j, \tau_j + t)$ and the left Dehn twist acts by $D_{\gamma_j}(\ell_j, \tau_j) = (\ell_j, \tau_j + \ell_j)$). When a distinguished curve $\alpha \in \cP$ is singled out, we write $(\ell_\alpha, \tau_\alpha; X)$ with $X \in \cT(S \setminus \alpha)$ and twist angle $\theta_\alpha := \tau_\alpha / \ell_\alpha$, so $\partial_{\tau_\alpha}|_{\ell_\alpha} = \ell_\alpha^{-1}\partial_{\theta_\alpha}|_{\ell_\alpha}$ and $\partial_{\ell_\alpha}|_{\tau_\alpha} = \partial_{\ell_\alpha}|_{\theta_\alpha} - (\theta_\alpha/\ell_\alpha)\partial_{\theta_\alpha}|_{\ell_\alpha}$.
+
+By Wolpert's formula \cite{Wolpert1982,Wolpert1983}, the Weil--Petersson symplectic form is
+\[
+\wWP^S \;=\; \sum_{j=1}^N d\ell_j \wedge d\tau_j \;=\; \ell_\alpha\, d\ell_\alpha \wedge d\theta_\alpha + \wWP^{S \setminus \alpha}.
+\]
+For every $\lambda \in \cML(S)$ and $w \in T_x\cT(S)$, $\wWP^S(w, \vfield_x(\lambda)) = d\ell_\lambda(w)$ \cite{Wolpert1982,HOPP24}, so
+\[
+\vfield_x(\beta) \;=\; \sum_{j=1}^N \left(-\frac{\partial\ell_\beta}{\partial\tau_j}\,\frac{\partial}{\partial\ell_j} + \frac{\partial\ell_\beta}{\partial\ell_j}\,\frac{\partial}{\partial\tau_j}\right).
+\]
+For simple closed geodesics $\alpha, \beta \in \cS(S)$ meeting at angles $\theta_1, \dots, \theta_q \in (0, \pi)$ measured counterclockwise from $\beta$ to $\alpha$ ($q = i(\alpha, \beta)$), Kerckhoff's cosine formula \cite{Kerckhoff1983} reads
+\[
+\vfield_x(\alpha)(\ell_\beta) \;=\; \frac{\partial\ell_\beta}{\partial\tau_\alpha} \;=\; \sum_{j=1}^q \cos\theta_j \;=\; -\vfield_x(\beta)(\ell_\alpha).
+\]
+
+The weak Finsler earthquake norm $\|\cdot\|_{e,x}$ has unit ball $B_e(x) = \conv\{\vfield_x(\lambda)/\ell_x(\lambda) : \lambda \in \cML(S)\setminus\{0\}\}$ (with $\|\vfield_x(\lambda)\|_{e,x} = \ell_x(\lambda)$), and Thurston's infinitesimal asymmetric Lipschitz norm is $\|w\|_{\mathrm{Th},x} := \sup_{\gamma \in \cS(S)} d\log\ell_\gamma(w)$ with unit ball $B_{\mathrm{Th}}(x)$. By Thurston--Wolpert symplectic duality \cite[Theorem~5.2]{Thurston1998}, \cite[Theorem~1.8]{HOPP24},
+\begin{equation}\label{eq:duality}
+\|v\|_{e,x} \;=\; \sup_{\|w\|_{\mathrm{Th},x} \le 1} \wWP^S(w, v), \qquad \|w\|_{\mathrm{Th},x} \;=\; \sup_{\|v\|_{e,x} \le 1} \wWP^S(w, v).
+\end{equation}
+The left earthquake metric $d_e(x,y)$ is the path metric of $\|\cdot\|_e$ \cite[Theorem~1.7]{HOPP24}, and the right earthquake metric is $d_e^\#(x,y) := d_e(y,x)$.
+
+\subsection{Collar functions, metric comparisons, and tools from the companion paper}
+For $\ell > 0$, the standard Collar Lemma half-width is
+\[
+w(\ell) \;:=\; \arsinh\!\left(\csch(\ell/2)\right) \;=\; \log\coth(\ell/4) \;=\; \log\!\left(\frac{4}{\ell}\right) + O(\ell^2),
+\]
+whose equidistant boundary circles have circumference $\ell\cosh w(\ell) = \ell\coth(\ell/2) = 2 + O(\ell^2)$. For $\ell \in (0, 1)$, the circumference-$1$ equidistant half-width is
+\[
+r_1(\ell) \;:=\; \arcosh\!\left(\frac{1}{\ell}\right) \;=\; \log\!\left(\frac{2}{\ell}\right) + O(\ell^2),
+\]
+whose boundary circles have exact circumference $\ell\cosh r_1(\ell) \equiv 1$ and converge smoothly to standard length-$1$ cusp horocycles as $\ell \to 0^+$.
+
+By \cite[Corollaries~1.18--1.19, Theorems~1.21, 1.25, 1.31, and Lemma~9.4]{HOPP24}, $d_e$ extends uniquely to a continuous asymmetric metric $\bar{d}_e$ on the Weil--Petersson completion $\overline{\cT(S)}$ obeying:
+\begin{itemize}
+\item $\|v\|_e \le C_1(S)\|v\|_{\mathrm{WP}} \le C_2(S)\|v\|_{\mathrm{Th}}$ and $d_e \le C_1(S)\dWP \le C_2(S)\dTh \le 2C_2(S)\dTeich$ on $\cT(S)$;
+\item $\bar{d}_e(p,q) \le C_1(S)\bar{d}_{\mathrm{WP}}(p,q)$ and $D_1(S)\bar{d}_{\mathrm{WP}}(p,q) - D_2(S) \le \bar{d}_e(p,q)$ for all $p, q \in \overline{\cT(S)}$;
+\item $\bar{d}_e(p,q) \ge 2\int_{\min(\ell_\gamma(p), \ell_\gamma(q))}^{\max(\ell_\gamma(p), \ell_\gamma(q))} w(\ell)\,d\ell$ for every $\gamma \in \cS(S)$.
+\end{itemize}
+
+In Sections~\ref{sec:q5} and~\ref{sec:q4} we invoke three results proved in the companion paper \cite{Goel26A}:
+\begin{enumerate}
+\item \textbf{Universal simple-arc derivative inequality \cite[Lemma~2.1]{Goel26A}:} For any disjoint multicurve $\sigma = \{\alpha_1, \dots, \alpha_k\}$, any $z \in \cT(S)$ with bordered complement $z^\circ := z \setminus \sigma$ and cuff lengths $\ell_\alpha := \ell_\alpha(z) > 0$ ($\alpha \in \sigma$), any tangent vector $w_0 \in T_{z^\circ}\cT(z^\circ)$ holding every $\ell_\alpha$ ($\alpha \in \sigma$) fixed (with closed-curve Thurston norm $\|w_0\|_{\mathrm{Th},z^\circ} := \sup_{\gamma \subset z^\circ} d\log\ell_\gamma(w_0)$, set to $0$ when $z^\circ$ is a union of pairs of pants), and every essential simple orthogeodesic arc $\rho \subset z^\circ$ joining cuffs $\alpha_a, \alpha_b \in \sigma$ of orthogeodesic length $d_\perp(\rho)$, the sinh-renormalized length
+\[
+\widetilde{h}_z(\rho) \;:=\; d_\perp(\rho) - \log\frac{1}{\sinh(\ell_a/2)} - \log\frac{1}{\sinh(\ell_b/2)}
+\]
+satisfies $\widetilde{h}_z(\rho) > 0$ and the constant-free inequality
+\begin{equation}\label{eq:arc-ineq}
+d\big(d_\perp(\rho)\big)(w_0) \;\le\; \|w_0\|_{\mathrm{Th},z^\circ}\,\widetilde{h}_z(\rho).
+\end{equation}
+\item \textbf{Uniform moving-basepoint convergence-symmetry \cite[Theorem~1.2 and Lemma~3.1]{Goel26A}:} For all sequences $(p_n), (q_n) \subset \overline{\cT(S)}$, $\bar{d}_e(p_n, q_n) \to 0 \iff \bar{d}_{\mathrm{WP}}(p_n, q_n) \to 0 \iff \bar{d}_e(q_n, p_n) \to 0$; equivalently, there is a modulus $\omega : [0,\infty) \to [0,\infty)$ with $\lim_{\delta\to 0^+}\omega(\delta) = 0$ such that $\bar{d}_{\mathrm{WP}}(p,q) \le \omega(\bar{d}_e(p,q))$ for all $p,q \in \overline{\cT(S)}$.
+\item \textbf{Collar length-variation identity \cite[Lemma~4.2(1)--(2)]{Goel26A}:} For $z = (\ell, \theta_\alpha; X)$ in a Bers-adapted collar chart $\mathcal{U}_{\cP'}(\ell_0(S))$ with $\ell = \ell_\alpha(z) \le \ell_0(S) \le 1/10$ (automatic for all $\ell \le \ell_0(S_{1,1})$ on $S_{1,1}$, where $X$ is empty) and any crossing curve $\beta \in \cS(S)$ ($q = i(\alpha, \beta) \ge 1$) with crossing angles $\theta_1, \dots, \theta_q \in (0,\pi)$, crossing-angle shears $g_j := 2\artanh(\cos\theta_j)$, and orthogeodesics $\rho_1, \dots, \rho_q \subset z^\circ$,
+\begin{equation}\label{eq:collar-var}
+d\ell_\beta\big(\ell\partial_\ell|_{\theta_\alpha, X}\big) \;=\; \sum_{j=1}^q \Big[g_j\tanh\!\left(\frac{g_j}{2}\right) - 2 + \ell\partial_\ell|_{\theta_\alpha, X}\widetilde{h}_z(\rho_j)\Big] + O_S(q\ell^2).
+\end{equation}
+\end{enumerate}
+
+\section{Quantitative Non-Reversibility of the Earthquake Metric}\label{sec:q1}
+
+We prove Theorem~\ref{thm:q1} by constructing an explicit piecewise-$C^1$ global Lipschitz homeomorphism $\phi_t : x_\varepsilon \to y_t$ that rescales the circumference-$1$ collar $C_\alpha^{(1)}(\varepsilon)$ purely radially while acting as the identity on all length-$1$ cusp ends and smoothly extending across the nondegenerate compact core $K_\varepsilon^{\mathrm{core}}$ (Figure~\ref{fig:collar}). Because $C_\alpha^{(1)}(\varepsilon)$ and the length-$1$ cusp horocycles stay uniformly separated by distance $\ge 2\log 2 - O(\varepsilon^2) \ge 1$ even on $S_{1,1}$ (where the standard circumference-$\approx 2$ collar and cusp boundaries touch), the construction works identically on every closed and punctured finite-type surface.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\small]
+\begin{scope}
+\clip
+  (-5.2, 1.55) .. controls (-4.0, 2.45) and (-2.6, 1.95) .. (-1.8, 1.35)
+  .. controls (-1.0, 0.75) and (1.0, 0.75) .. (1.8, 1.35)
+  .. controls (2.7, 2.025) and (4.55, 1.35) .. (5.55, 0.50)
+  .. controls (5.95, 0.16) and (6.35, 0.12) .. (6.90, 0.12)
+  -- (6.90, -0.12)
+  .. controls (6.35, -0.12) and (5.95, -0.16) .. (5.55, -0.50)
+  .. controls (4.55, -1.35) and (2.7, -2.025) .. (1.8, -1.35)
+  .. controls (1.0, -0.75) and (-1.0, -0.75) .. (-1.8, -1.35)
+  .. controls (-2.6, -1.95) and (-4.0, -2.45) .. (-5.2, -1.55)
+  .. controls (-6.1, -0.875) and (-6.1, 0.875) .. (-5.2, 1.55) -- cycle;
+
+\fill[CurveBlueLight!45] (-6.5, -2.6) rectangle (7.0, 2.6);
+
+\fill[PriorRed!75]
+  (-1.65, 1.2521) -- (-1.65, 2.2) -- (1.65, 2.2) -- (1.65, 1.2521)
+  .. controls (1.92, 0.45) and (1.92, -0.45) .. (1.65, -1.2521)
+  -- (1.65, -2.2) -- (-1.65, -2.2) -- (-1.65, -1.2521)
+  .. controls (-1.38, -0.45) and (-1.38, 0.45) .. (-1.65, 1.2521) -- cycle;
+
+\fill[PriorGreen!75]
+  (4.65, 1.0961) -- (4.65, 2.2) -- (7.0, 2.2) -- (7.0, -2.2) -- (4.65, -2.2) -- (4.65, -1.0961)
+  .. controls (4.90, -0.40) and (4.90, 0.40) .. (4.65, 1.0961) -- cycle;
+\end{scope}
+
+\draw[ProvedRed, line width=1.7pt] (0, 0.9000) .. controls (0.24, 0.36) and (0.24, -0.36) .. (0, -0.9000);
+\draw[ProvedRed, dashed, line width=1.0pt] (0, 0.9000) .. controls (-0.24, 0.36) and (-0.24, -0.36) .. (0, -0.9000);
+
+\draw[ProvedRed!85!black, line width=1.2pt] (-1.65, 1.2521) .. controls (-1.38, 0.45) and (-1.38, -0.45) .. (-1.65, -1.2521);
+\draw[ProvedRed!85!black, dashed, line width=0.8pt] (-1.65, 1.2521) .. controls (-1.92, 0.45) and (-1.92, -0.45) .. (-1.65, -1.2521);
+\draw[ProvedRed!85!black, line width=1.2pt] (1.65, 1.2521) .. controls (1.92, 0.45) and (1.92, -0.45) .. (1.65, -1.2521);
+\draw[ProvedRed!85!black, dashed, line width=0.8pt] (1.65, 1.2521) .. controls (1.38, 0.45) and (1.38, -0.45) .. (1.65, -1.2521);
+
+\draw[ProvedGreen!85!black, line width=1.2pt] (4.65, 1.0961) .. controls (4.90, 0.40) and (4.90, -0.40) .. (4.65, -1.0961);
+\draw[ProvedGreen!85!black, dashed, line width=0.8pt] (4.65, 1.0961) .. controls (4.40, 0.40) and (4.40, -0.40) .. (4.65, -1.0961);
+
+\draw[line width=1.0pt, draw=CurveBlue!80!black]
+  (-5.2, 1.55) .. controls (-4.0, 2.45) and (-2.6, 1.95) .. (-1.8, 1.35)
+  .. controls (-1.0, 0.75) and (1.0, 0.75) .. (1.8, 1.35)
+  .. controls (2.7, 2.025) and (4.55, 1.35) .. (5.55, 0.50)
+  .. controls (5.95, 0.16) and (6.35, 0.12) .. (6.90, 0.12);
+\draw[line width=1.0pt, draw=CurveBlue!80!black]
+  (-5.2, -1.55) .. controls (-4.0, -2.45) and (-2.6, -1.95) .. (-1.8, -1.35)
+  .. controls (-1.0, -0.75) and (1.0, -0.75) .. (1.8, -1.35)
+  .. controls (2.7, -2.025) and (4.55, -1.35) .. (5.55, -0.50)
+  .. controls (5.95, -0.16) and (6.35, -0.12) .. (6.90, -0.12);
+\draw[line width=1.0pt, draw=CurveBlue!80!black]
+  (-5.2, 1.55) .. controls (-6.1, 0.875) and (-6.1, -0.875) .. (-5.2, -1.55);
+
+\draw[line width=0.9pt, fill=white, draw=CurveBlue!80!black] (-3.85, 0.1) .. controls (-3.45, -0.35) and (-2.85, -0.35) .. (-2.45, 0.1) .. controls (-2.85, -0.12) and (-3.45, -0.12) .. (-3.85, 0.1) -- cycle;
+\draw[line width=0.9pt, draw=CurveBlue!80!black] (-3.65, -0.02) .. controls (-3.35, 0.25) and (-2.95, 0.25) .. (-2.65, -0.02);
+
+\node[ProvedRed, font=\footnotesize] at (0, -1.18) {$\alpha$ ($\ell_\alpha=\varepsilon$)};
+
+\draw[<->, line width=1.1pt, draw=AccentGold] (1.98, 0.0) -- (4.35, 0.0);
+\node[above, align=center, font=\scriptsize\bfseries, text=AccentGold] at (3.16, 0.12) {separation\\$\ge 2\log 2 - O(\varepsilon^2)$\\$\ge 1$};
+\node[below, font=\scriptsize, text=CurveBlue!85!black] at (3.16, -0.40) {compact core $K_\varepsilon^{\mathrm{core}}$};
+\node[below, font=\scriptsize, text=CurveBlue!85!black] at (3.16, -0.76) {$\|d\phi_t\| \le 1 + C_1 t$};
+
+\node[above, align=center, font=\scriptsize\bfseries, text=ProvedRed!85!black] at (0, 1.62) {$C_\alpha^{(1)}(\varepsilon) = \{|r| \le r_1(\varepsilon)\}$\\circumference $= 1$ on $\partial C_\alpha^{(1)}$};
+\node[below, align=center, font=\scriptsize, text=ProvedRed!85!black] at (0, -1.65) {$\phi_t(r,\theta) = \big(\tfrac{r_1(\varepsilon-t)}{r_1(\varepsilon)} r,\,\theta\big)$};
+
+\node[above, align=center, font=\scriptsize\bfseries, text=ProvedGreen!85!black] at (5.82, 1.38) {cusp end $\{y \ge 1\}$\\$\phi_t \equiv \id$ past $H_p^{(1)}$};
+\node[below, font=\scriptsize, text=CurveBlue!85!black] at (-3.55, -1.02) {$K_\varepsilon^{\mathrm{core}}$ (smooth in $\varepsilon^2$)};
+
+\end{tikzpicture}%
+}
+\caption{Decomposition of $x_\varepsilon$ in the proof of Theorem~\ref{thm:q1}. The circumference-$1$ collar $C_\alpha^{(1)}(\varepsilon)$ ($|r|\le r_1(\varepsilon)=\arcosh(1/\varepsilon)$) and each standard length-$1$ cusp neighborhood $\{y\ge 1\}$ are separated by distance at least $2\log 2 - O(\varepsilon^2) \ge 1$, leaving a nondegenerate compact core $K_\varepsilon^{\mathrm{core}}$ whose metric depends smoothly on $\varepsilon^2$ down to $\varepsilon=0$.}
+\label{fig:collar}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q1}]
+Complete $\alpha$ to a pants decomposition $\cP = \{\alpha, \beta_2, \dots, \beta_N\}$ ($N \ge 1$) and fix complementary coordinates $x_{\mathrm{comp}} = (\ell_{\beta_j}, \tau_{\beta_j})_{j=2}^N$. At $x_\varepsilon$ (with $\ell_\alpha(x_\varepsilon) = \varepsilon$ and twist angle $\theta_\alpha := \tau_\alpha(x_\varepsilon)/\varepsilon$), set $v_\varepsilon := \vfield_{x_\varepsilon}(\alpha) = \partial_{\tau_\alpha}$ (so $\|v_\varepsilon\|_{e,x_\varepsilon} = \varepsilon$) and define the constant-angle pinching tangent vector
+\[
+w_\varepsilon \;:=\; -\partial_{\ell_\alpha}\big|_{\theta_\alpha, x_{\mathrm{comp}}} \;=\; -\partial_{\ell_\alpha}\big|_{\tau_\alpha, x_{\mathrm{comp}}} - \theta_\alpha\,\partial_{\tau_\alpha}\big|_{\ell_\alpha, x_{\mathrm{comp}}}.
+\]
+Because $\wWP^S(\partial_{\tau_\alpha}, \partial_{\tau_\alpha}) = 0$, the symplectic form $\wWP^S = d\ell_\alpha \wedge d\tau_\alpha + \sum_{j=2}^N d\ell_{\beta_j}\wedge d\tau_{\beta_j}$ satisfies $\wWP^S(w_\varepsilon, -v_\varepsilon) = 1$ identically for every $\theta_\alpha \in \RR$.
+
+Let $y_t \in \cT(S)$ ($0 \le t < \varepsilon/2$) be the path with $\ell_\alpha(y_t) = \varepsilon - t$, constant twist angle $\theta_\alpha(y_t) \equiv \theta_\alpha$, and fixed $x_{\mathrm{comp}}$, so $y_0 = x_\varepsilon$ and $\dot{y}_0 = w_\varepsilon$. We construct a piecewise-$C^1$ global Lipschitz homeomorphism $\phi_t : x_\varepsilon \to y_t$ isotopic to the identity in three steps.
+
+\smallskip
+\noindent\emph{Step 1: Purely radial rescaling on the circumference-$1$ collar.}
+On $C_\alpha^{(1)}(\varepsilon) := \{|r| \le r_1(\varepsilon)\}$ with $r_1(\varepsilon) = \arcosh(1/\varepsilon)$, the boundary circles $\{r = \pm r_1(\varepsilon)\}$ have exact constant circumference $\varepsilon\cosh r_1(\varepsilon) \equiv 1$. In Fermi coordinates $(r,\theta) \in [-r_1(\varepsilon), r_1(\varepsilon)] \times (\RR/\ZZ)$ with metric $dr^2 + \varepsilon^2\cosh^2 r\,d\theta^2$, define
+\[
+\phi_t(r, \theta) \;:=\; \left(\frac{r_1(\varepsilon - t)}{r_1(\varepsilon)}\,r,\; \theta\right) \in C_\alpha^{(1)}(\varepsilon - t).
+\]
+Differentiating $\cosh r_1(\varepsilon) = 1/\varepsilon$ gives $-r_1'(\varepsilon) = \big(\varepsilon\sqrt{1 - \varepsilon^2}\big)^{-1} > 0$. Along the orthogonal frame $(\partial_r, \partial_\theta)$:
+\begin{itemize}
+\item \emph{Radial stretch:} identically on $C_\alpha^{(1)}(\varepsilon)$,
+\[
+\frac{r_1(\varepsilon - t)}{r_1(\varepsilon)} \;=\; 1 + \frac{t}{\varepsilon\sqrt{1 - \varepsilon^2}\,r_1(\varepsilon)} + O_\varepsilon(t^2).
+\]
+\item \emph{Angular stretch:} since $u \mapsto u\tanh u$ is increasing on $[0, r_1(\varepsilon)]$ and $\tanh r_1(\varepsilon) = \sqrt{1 - \varepsilon^2}$,
+\[
+\left.\frac{d}{dt}\right|_{t=0}\log\!\left((\varepsilon - t)\cosh\!\left(\frac{r_1(\varepsilon - t)}{r_1(\varepsilon)}\,r\right)\right)
+\;=\; -\frac{1}{\varepsilon} + \frac{|r|\tanh|r|}{r_1(\varepsilon)}\,\frac{1}{\varepsilon\sqrt{1 - \varepsilon^2}}
+\;\le\; -\frac{1}{\varepsilon} + \frac{\sqrt{1 - \varepsilon^2}}{\varepsilon\sqrt{1 - \varepsilon^2}} \;=\; 0,
+\]
+so the angular stretch factor is at most $1 + O_\varepsilon(t^2)$ uniformly on $C_\alpha^{(1)}(\varepsilon)$.
+\end{itemize}
+Therefore $\|d\phi_t\| \le 1 + \frac{t}{\varepsilon\sqrt{1 - \varepsilon^2}\,r_1(\varepsilon)} + O_\varepsilon(t^2)$ everywhere on $C_\alpha^{(1)}(\varepsilon)$, and on $\partial C_\alpha^{(1)}(\varepsilon)$ the map $\phi_t$ restricts to the exact isometry $(\pm r_1(\varepsilon), \theta) \mapsto (\pm r_1(\varepsilon - t), \theta)$.
+
+\smallskip
+\noindent\emph{Step 2: Identity on length-$1$ cusp ends and smooth extension on the compact core.}
+If $n \ge 1$, truncate each puncture along its standard length-$1$ horocycle $H_p^{(1)}$ ($\{y = 1\}$ in $\HH^2/\langle z \mapsto z + 1\rangle$, bounding area $1$) and set $\phi_t \equiv \id$ on every cusp end $\{y \ge 1\}$. By the Collar Lemma \cite[Chapter~4]{Buser1992}, the standard collar $C_\alpha(\varepsilon)$ (of half-width $w(\varepsilon) = r_1(\varepsilon) + \log 2 + O(\varepsilon^2)$) and the standard length-$2$ cusp neighborhoods have pairwise disjoint interiors. Consequently, $C_\alpha^{(1)}(\varepsilon)$ and all length-$1$ cusp ends $\{y \ge 1\}_p$ are pairwise separated by hyperbolic distance at least $2\log 2 - O(\varepsilon^2) \ge 1 > 0$ for all $\varepsilon \in (0, 1/10)$ (including on $S_{1,1}$, where the circumference-$\approx 2$ boundaries were tangent).
+
+Thus the complement
+\[
+K_\varepsilon^{\mathrm{core}} \;:=\; x_\varepsilon \setminus \left(\operatorname{int} C_\alpha^{(1)}(\varepsilon) \cup \bigcup_{p=1}^n \{y > 1\}_p\right)
+\]
+is a nondegenerate compact hyperbolic surface with smooth boundary whose metric and seam-referenced $\partial C_\alpha^{(1)}(\varepsilon)$ boundary coordinates depend $C^\infty$-smoothly on $\varepsilon^2$ and $x_{\mathrm{comp}}$ (independently of $\theta_\alpha$) down to $\varepsilon = 0$, while $\phi_t$ on $C_\alpha^{(1)}(\varepsilon)$ preserves $\theta_\alpha$ identically with zero shear. Extending $\phi_t|_{\partial K_\varepsilon^{\mathrm{core}}}$ smoothly across $K_\varepsilon^{\mathrm{core}}$ yields $\|d\phi_t\| \le 1 + C_1 t + O_\varepsilon(t^2)$ on $K_\varepsilon^{\mathrm{core}}$, where $C_1 = C_1(S, \alpha, \cP, x_{\mathrm{comp}})$ is independent of $\varepsilon \in (0, 1/10)$ and $\theta_\alpha \in \RR$.
+
+\smallskip
+\noindent\emph{Step 3: Global piecewise-Lipschitz bound and duality.}
+The map $\phi_t : x_\varepsilon \to y_t$ is continuous across the finite union $\Gamma_\varepsilon := \partial C_\alpha^{(1)}(\varepsilon) \cup \bigcup_{p=1}^n H_p^{(1)}$ of smooth constant-curvature curves (nonzero geodesic curvature) and $C^1$ on each closed region. Any minimizing geodesic segment in $x_\varepsilon$ meets $\Gamma_\varepsilon$ in finitely many points (since each component of $\Gamma_\varepsilon$ is real-analytic with nonzero geodesic curvature), so integrating $\|d\phi_t\|$ piece-by-piece gives
+\[
+\Lip(\phi_t) \;\le\; 1 + \frac{t}{\varepsilon\sqrt{1 - \varepsilon^2}\,r_1(\varepsilon)} + O_\varepsilon(t^2)
+\]
+for every $\varepsilon \in (0, \varepsilon_0]$, where $\varepsilon_0 \in (0, 1/10)$ is chosen so that $(\varepsilon\sqrt{1 - \varepsilon^2}\,r_1(\varepsilon))^{-1} \ge C_1$.
+
+Differentiating $\log\Lip(\phi_t)$ at $t = 0^+$ yields $\|w_\varepsilon\|_{\mathrm{Th},x_\varepsilon} \le (\varepsilon\sqrt{1 - \varepsilon^2}\,r_1(\varepsilon))^{-1}$. By Wolpert--Thurston duality \eqref{eq:duality},
+\[
+\|-v_\varepsilon\|_{e,x_\varepsilon} \;\ge\; \frac{\wWP^S(w_\varepsilon, -v_\varepsilon)}{\|w_\varepsilon\|_{\mathrm{Th},x_\varepsilon}} \;\ge\; \varepsilon\sqrt{1 - \varepsilon^2}\,r_1(\varepsilon),
+\]
+and dividing by $\|v_\varepsilon\|_{e,x_\varepsilon} = \varepsilon$ proves \eqref{eq:q1-blowup}. Finally, if $d_e(y,x) \le K d_e(x,y)$ held for all $x, y \in \cT(S)$, differentiating along $t \mapsto E_{t\alpha}(x_\varepsilon)$ at $t = 0^+$ (using continuity of $\|\cdot\|_e$, \cite[\S4]{HOPP24}) would force $\|-v_\varepsilon\|_{e,x_\varepsilon} \le K\|v_\varepsilon\|_{e,x_\varepsilon}$ for all $\varepsilon \in (0, \varepsilon_0]$, contradicting \eqref{eq:q1-blowup}.
+\end{proof}
+
+\section{Explicit Short Earthquake Geodesics and Reversed-Geodesic Obstructions}\label{sec:q5}
+
+We now prove Theorem~\ref{thm:q5} and Proposition~\ref{prop:q5b}. The unifying geometric idea is \emph{symplectic calibration}: if a smooth function $\Phi$ on a neighborhood $U \subset \cT(S)$ has Wolpert Hamiltonian vector field $w_\Phi$ (defined by $d\Phi(\cdot) = \wWP^S(w_\Phi, \cdot)$) lying inside the Thurston unit ball $B_{\mathrm{Th}}(x)$ for every $x \in U$, then by duality \eqref{eq:duality} every curve $\sigma$ in $U$ satisfies $\mathrm{L}_e(\sigma) \ge \Phi(\sigma(1)) - \Phi(\sigma(0))$. A short left earthquake segment along $\gamma$ achieves equality precisely when $w_\Phi$ stays inside the flat face $F_\gamma(x) := \{w \in B_{\mathrm{Th}}(x) : d\log\ell_\gamma(w) = 1\}$ (Figure~\ref{fig:flatface}).
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\begin{scope}[shift={(-4.3, 0)}]
+\node[font=\footnotesize\bfseries] at (0.15, 2.95) {Thurston unit ball $B_{\mathrm{Th}}(x)$ on $\cT(S_{1,1})$};
+
+\draw[->, OpenGray!80, line width=0.7pt] (-2.5, 0) -- (2.95, 0) node[right, font=\scriptsize] {$\dot{\ell}$};
+\draw[->, OpenGray!80, line width=0.7pt] (0, -2.2) -- (0, 2.38) node[above, font=\scriptsize] {$\dot{\tau}$};
+
+\fill[CurveBlueLight!65]
+  (1.85, -1.25) -- (1.85, 1.45)
+  .. controls (1.20, 1.95) and (-0.30, 1.83) .. (-1.15, 1.15)
+  .. controls (-1.95, 0.51) and (-1.95, -0.7456) .. (-1.18, -1.30)
+  .. controls (-0.38, -1.876) and (1.15, -1.82) .. (1.85, -1.25) -- cycle;
+\draw[CurveBlue, line width=1.1pt]
+  (1.85, -1.25) -- (1.85, 1.45)
+  .. controls (1.20, 1.95) and (-0.30, 1.83) .. (-1.15, 1.15)
+  .. controls (-1.95, 0.51) and (-1.95, -0.7456) .. (-1.18, -1.30)
+  .. controls (-0.38, -1.876) and (1.15, -1.82) .. (1.85, -1.25) -- cycle;
+
+\draw[dashed, OpenGray!75, line width=0.7pt] (1.85, -1.95) -- (1.85, 2.05);
+\node[below, font=\scriptsize, text=OpenGray] at (1.85, -1.95) {$\dot{\ell} = \ell$};
+
+\draw[ProvedGreen, line width=2.8pt] (1.85, -0.85) -- (1.85, 1.05);
+\fill[ProvedGreen] (1.85, 1.05) circle (2.6pt);
+\fill[ProvedGreen] (1.85, -0.85) circle (2.6pt);
+\fill[AccentGold] (1.85, 0.42) circle (2.6pt);
+
+\node[right, font=\scriptsize\bfseries, text=ProvedGreen] at (1.94, 1.12) {$w_+^* = (\ell,\tau + D)$};
+\node[right, font=\scriptsize\bfseries, text=ProvedGreen] at (1.94, -0.88) {$w_-^* = (\ell,\tau - D)$};
+\node[right, font=\scriptsize\bfseries, text=AccentGold] at (1.94, 0.42) {$w_\Phi(x) \in F_\gamma(x)$};
+
+\draw[ProvedGreen!80!black, line width=0.8pt, decorate, decoration={brace, amplitude=4pt, mirror}] (1.62, 1.05) -- (1.62, -0.85);
+\node[left, align=right, font=\scriptsize, text=ProvedGreen!85!black] at (1.50, 0.12) {flat face\\width $\ge 2D$};
+
+\node[font=\scriptsize\bfseries, text=CurveBlue!90!black] at (-0.98, 0.45) {$B_{\mathrm{Th}}(x)$};
+\end{scope}
+
+\begin{scope}[shift={(4.1, 0)}]
+\node[font=\footnotesize\bfseries] at (0.3, 2.95) {Geodesic calibration vs.\ axis obstruction in $(\tau, \ell)$};
+
+\draw[->, OpenGray!80, line width=0.7pt] (-2.5, -1.8) -- (3.1, -1.8) node[right, font=\scriptsize] {$\tau$};
+\draw[->, OpenGray!80, line width=0.7pt] (-2.2, -2.0) -- (-2.2, 2.38) node[above, font=\scriptsize] {$\ell$};
+
+\fill[PriorGreen!40] (-0.95, 0.45) rectangle (2.25, 1.92);
+\draw[ProvedGreen!75, dashed, line width=0.85pt] (-0.95, 0.45) rectangle (2.25, 1.92);
+\node[above right, font=\scriptsize\bfseries, text=ProvedGreen!85!black] at (1.15, 1.96) {$U(\ell_0,\tau_0)$};
+
+\draw[ProvedGreen, line width=2.2pt, ->] (-0.35, 1.25) -- (1.65, 1.25);
+\fill[ProvedGreen] (-0.35, 1.25) circle (2.4pt);
+\fill[ProvedGreen] (1.65, 1.25) circle (2.4pt);
+\node[above, font=\scriptsize, text=ProvedGreen] at (0.65, 1.33) {$E_{t\gamma}(x_0)$ ($0\le t\le T_0$)};
+
+\draw[CurveBlue, line width=1.0pt, dashed] (-0.35, 1.25) .. controls (0.25, 0.88) and (1.05, 0.88) .. (1.65, 1.25);
+\node[font=\scriptsize, text=CurveBlue] at (0.65, 0.68) {$\mathrm{L}_e(\sigma) \ge \Delta\Phi = T\ell_0$};
+
+\draw[OpenGray!80, line width=0.7pt] (-1.65, -1.87) -- (-1.65, -1.73);
+\node[below, font=\scriptsize, text=OpenGray] at (-1.65, -1.87) {$0$};
+\draw[ProvedRed, line width=1.6pt] (-1.65, -1.35) -- (-1.65, 0.15);
+\fill[ProvedRed] (-1.65, -1.35) circle (2.2pt);
+\fill[ProvedRed] (-1.65, 0.15) circle (2.2pt);
+\node[right, font=\scriptsize, text=ProvedRed] at (-1.05, -0.32) {axis $\tau=0$: $\ge 2.045\,\ell_2 L$};
+
+\draw[AccentGold, line width=1.2pt, ->] (-1.65, 0.15) .. controls (-0.85, -0.65) and (-0.75, -1.45) .. (-1.65, -1.78);
+\draw[AccentGold, line width=1.2pt, ->] (-1.65, -1.78) .. controls (-2.05, -1.62) and (-1.95, -1.45) .. (-1.65, -1.35);
+\fill[AccentGold] (-1.65, -1.78) circle (2.4pt);
+\node[right, align=left, font=\scriptsize, text=AccentGold] at (-0.65, -1.30) {cusp spiral via $\bar{p}$\\$\le 2.01\,\ell_2 L$ (Prop.~\ref*{prop:q5b})};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{Geometric mechanism of Section~\ref{sec:q5}. \textbf{Left:} By Lemma~\ref{lem:flat-face}, the flat face $F_\gamma(x)\subset\partial B_{\mathrm{Th}}(x)$ has vertical width at least $2D(\ell/2)>0$, keeping the calibration Hamiltonian $w_\Phi$ inside $B_{\mathrm{Th}}(x)$ on $U(\ell_0,\tau_0)$. \textbf{Right:} Short left earthquake segments $E_{t\gamma}(x_0)$ are certified $d_e$-geodesics (Theorem~\ref{thm:q5}), whereas thin segments on the rectangular axis $\{\tau=0\}$ are beaten by a torus-spiral detour through the cusp $\bar{p}$ (Proposition~\ref{prop:q5b}).}
+\label{fig:flatface}
+\end{figure}
+
+\subsection{Penner-shear flat-face theorem on \texorpdfstring{$S_{1,1}$}{S1,1} and \texorpdfstring{$S_{0,4}$}{S0,4}}
+
+\begin{lemma}[Exact Penner-shear flat-face theorem]\label{lem:flat-face}
+Let $S = S_{1,1}$ (respectively $S_{0,4}$), let $\gamma \in \cS(S)$, and let $x = (\ell, \tau) \in \cT(S)$ in unit-speed left Fenchel--Nielsen coordinates ($\vfield_x(\gamma) = \partial_\tau$, $\wWP^S = d\ell \wedge d\tau$). Define
+\[
+D(u) \;:=\; 2u\coth u - 2\log(2\sinh u) \;>\; 0 \qquad (u > 0).
+\]
+\begin{enumerate}
+\item On $S_{1,1}$, both $w_\pm^*(x) := (\ell, \tau \pm D(\ell/2))$ satisfy $\|w_\pm^*(x)\|_{\mathrm{Th},x} = 1$ and $d\log\ell_\gamma(w_\pm^*) = 1$, so the flat face $F_\gamma(x)$ contains $\{(\ell, \tau + s) : |s| \le D(\ell/2)\}$ (width at least $2D(\ell/2) > 0$).
+\item On $S_{0,4}$, both $w_\pm^*(x) := (\ell, \tau \pm D(\ell/4))$ satisfy $\|w_\pm^*(x)\|_{\mathrm{Th},x} = 1$ and $d\log\ell_\gamma(w_\pm^*) = 1$, so $F_\gamma(x)$ contains $\{(\ell, \tau + s) : |s| \le D(\ell/4)\}$ (width at least $2D(\ell/4) > 0$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1) Punctured torus $S_{1,1}$ ($u := \ell/2$).}
+Let $\beta_0$ be the simple closed curve meeting $\gamma$ once orthogonally at $\tau = 0$, and set $\beta_k := D_\gamma^k(\beta_0)$ ($k \in \ZZ$). The associated Markoff triple $(X, Y_k, Y_{k+1})$ with $X = 2\cosh u$ and $Y_k = 2\cosh(ku + \tau/2)\coth u$ determines an ideal triangulation $\mathcal{T}_k$ whose shear coordinates are
+\[
+s_X^{(k)} \;=\; 2\log\!\left(\frac{Y_k}{Y_{k+1}}\right), \qquad s_Y^{(k)} \;=\; 2\log\!\left(\frac{Y_{k+1}}{X}\right), \qquad s_Z^{(k)} \;=\; 2\log\!\left(\frac{X}{Y_k}\right),
+\]
+summing to $0$. By Thurston's Stretch Theorem \cite[Theorem~4.1]{Thurston1998} (see also Dumas--Lenzhen--Rafi--Tao \cite[eqs.~(21)--(22)]{DLRT20}), scaling $(s_X^{(k)}, s_Y^{(k)}, s_Z^{(k)}) \mapsto e^t(s_X^{(k)}, s_Y^{(k)}, s_Z^{(k)})$ defines a $1$-Lipschitz path in $(\cT(S_{1,1}), \dTh)$, so its initial tangent vector $w_{\mathcal{T}_k} = (2\dot{u}^{(k)}, \dot{\tau}^{(k)})$ satisfies $\|w_{\mathcal{T}_k}\|_{\mathrm{Th},x} \le 1$.
+
+As $k \to +\infty$, we have $s_X^{(k)} = -2u + O(e^{-2ku})$ and $s_Y^{(k)} = 2(k+1)u + \tau - 2\log(2\sinh u) + O(e^{-2ku})$. Differentiating with respect to $(u,\tau)$ and solving the $2 \times 2$ linear system $(\dot{s}_X^{(k)}, \dot{s}_Y^{(k)}) = (s_X^{(k)}, s_Y^{(k)})$ (whose determinant is $-2 + O(k e^{-2ku})$) gives
+\[
+\dot{u}^{(k)} \;=\; u + O(k e^{-2ku}), \qquad \dot{\tau}^{(k)} \;\longrightarrow\; \tau + 2u\coth u - 2\log(2\sinh u) \;=\; \tau + D(u).
+\]
+By continuity of $\|\cdot\|_{\mathrm{Th},x}$, the limit $w_+^*(x) = \lim_{k\to+\infty} w_{\mathcal{T}_k} = (\ell, \tau + D(\ell/2))$ satisfies $\|w_+^*(x)\|_{\mathrm{Th},x} \le 1$, hence $= 1$ since $d\log\ell_\gamma(w_+^*) = 1$. Symmetrically, as $k \to -\infty$ ($m = -k \to +\infty$, with $s_X^{(k)} = +2u + O(e^{-2mu})$ and $s_Y^{(k)} = 2(m-1)u - \tau - 2\log(2\sinh u) + O(e^{-2mu})$), solving the $2 \times 2$ system gives $w_-^*(x) = \lim_{k\to-\infty} w_{\mathcal{T}_k} = (\ell, \tau - D(\ell/2)) \in F_\gamma(x)$. Finally, $D'(u) = -2u\csch^2 u < 0$ and $\lim_{u\to\infty} D(u) = 0$ imply $D(u) > 0$ for all $u > 0$.
+
+\smallskip
+\noindent\emph{(2) Four-punctured sphere $S_{0,4}$ via the common unbranched cover $S_{1,4}$.}
+Represent any marked $x \in \cT(S_{1,1})$ as $E \setminus \{0\}$ with $E = \CC/\Lambda$. The $4$-punctured torus $S_{1,4} = E \setminus E[2]$ ($\chi = -4$) is simultaneously a $4$-fold unbranched hyperbolic cover of $S_{1,1}$ (via $z \mapsto 2z$) and a $2$-fold unbranched hyperbolic cover of $S_{0,4} = \PP^1 \setminus \{\text{$4$ branch values}\}$ (quotient by the free elliptic involution $J(z) = -z$ on $E \setminus E[2]$), inducing the canonical isomorphism $\Psi : \cT(S_{1,1}) \xrightarrow{\sim} \cT(S_{0,4})$ (cf.\ \cite[Lemma~42]{BarNatan23} for the corresponding relative twisting identity). Every simple closed geodesic $\gamma \subset S_{1,1}$ lifts to two disjoint degree-$2$ preimages swapped by $J$, projecting $1$-to-$1$ onto $\gamma' \subset S_{0,4}$ with exact length doubling $\ell_{S_{0,4}}(\gamma') = 2\ell_{S_{1,1}}(\gamma)$. Thus $\Psi$ is a Thurston isometry. Moreover, unit-speed left earthquakes of displacement $t$ along $\gamma$ lift and descend to displacement $t$ along $\gamma'$ (sending $D_\gamma$ to the left half-twist $H_{\gamma'}$), so $\Psi(\ell_{1,1}, \tau_{1,1}) = (2\ell_{1,1}, \tau_{1,1}) = (\ell_{0,4}, \tau_{0,4})$, $\wWP^{S_{0,4}} = 2\wWP^{S_{1,1}}$, $d_e^{S_{0,4}} = 2 d_e^{S_{1,1}}$, and $d\Psi(w_\pm^*) = (\ell_{0,4}, \tau_{0,4} \pm D(\ell_{0,4}/4)) \in F_{\gamma'}(\Psi(x))$.
+\end{proof}
+
+\subsection{Pants-shear radial derivative and proof of Theorem~\ref{thm:q5}}
+
+For general finite-type surfaces $S_{g,n}$ ($N \ge 1$), we need a uniform closed-form formula for how Thurston's stretch flow along a spiraled lamination shifts Fenchel--Nielsen twists relative to horocyclic shears. (Related descriptions of Thurston flat faces on closed surfaces of genus $g \ge 2$ via convex combinations of stretch vectors appear in Bar-Natan--Ohshika--Papadopoulos \cite{BOP25}; our closed-form estimate handles all finite-type surfaces, closed and punctured, and directly yields symplectic calibrations for $d_e$-geodesics.)
+
+\begin{lemma}[Closed-form pants-shear seam offset and radial derivative]\label{lem:pants-offset}
+Let $P = P(\ell_a, \ell_b, \ell_c)$ be a hyperbolic pair of pants with cuffs $\gamma_a, \gamma_b, \gamma_c$ of lengths $\ell_a \in (0, 1/2]$ and $\ell_b, \ell_c \in [0, 1/2]$ ($\ell = 0$ denotes a puncture). Fix spiraling signs $(\sigma_a, \sigma_b, \sigma_c) \in \{\pm 1\}^3$ with $\sigma_a = +1$, and equip $P$ with the Type-I $3$-leaf ideal triangulation $\lambda_P = \{e_{ab}, e_{bc}, e_{ca}\}$ spiraling around $\gamma_a, \gamma_b, \gamma_c$ in directions $\sigma_a, \sigma_b, \sigma_c$.
+\begin{enumerate}
+\item The shear coordinates satisfy $\sigma_a\ell_a = s_{ab} + s_{ca}$, $\sigma_b\ell_b = s_{bc} + s_{ab}$, $\sigma_c\ell_c = s_{ca} + s_{bc}$, yielding
+\[
+s_{ab} = \tfrac{1}{2}(\ell_a + \sigma_b\ell_b - \sigma_c\ell_c), \quad s_{bc} = \tfrac{1}{2}(\sigma_b\ell_b + \sigma_c\ell_c - \ell_a), \quad s_{ca} = \tfrac{1}{2}(\sigma_c\ell_c + \ell_a - \sigma_b\ell_b).
+\]
+In particular, scaling all shears by $e^t$ scales every cuff length as $\ell_k(t) = e^t \ell_k(0)$.
+\item Lifting $\gamma_a$ to $\overline{0\infty} \subset \HH^2$ ($z \mapsto e^{\ell_a}z$, $P \subset \{\operatorname{Re} z > 0\}$) with $e_{ab} = \overline{\infty, 1}$ and $e_{ca} = \overline{\infty, x_2}$ ($1 < x_2 < e^{\ell_a}$), the canonical mutually tangent horocycle $H_\infty$ of $T_1^+ = (\infty, 1, x_2)$ lies at exact height $y_{\mathrm{Th}}^+ = x_2 - 1 = (e^{\ell_a} - 1)/(1 + e^{s_{ca}})$, and the orthogeodesic seam footpoint $i R_+ \in \overline{0\infty}$ to $\gamma_b$ has $R_+ = 1$ if $\ell_b = 0$ and $R_+ = \big(\frac{X + 1}{X - 1}\big)^{\eta_b/2}$ ($\eta_b \in \{\pm 1\}$) if $\ell_b > 0$, where $X := \cosh d_{ab} = \frac{\cosh(\ell_c/2) + \cosh(\ell_a/2)\cosh(\ell_b/2)}{\sinh(\ell_a/2)\sinh(\ell_b/2)}$. Thus the exact offset $\Delta_+ := \log(R_+/y_{\mathrm{Th}}^+)$ equals
+\begin{equation}\label{eq:delta-plus}
+\Delta_+(\ell_a, \ell_b, \ell_c) \;=\; \underbrace{\log\!\left(\frac{1 + e^{s_{ca}}}{e^{\ell_a} - 1}\right)}_{=: F_1(\ell)} \;+\; \underbrace{\frac{\eta_b}{2}\log\!\left(\frac{X + 1}{X - 1}\right)}_{=: F_2(\ell)}
+\end{equation}
+(with $F_2 \equiv 0$ when $\ell_b = 0$; switching reference seam to $\gamma_c$ adds $+\ell_a/2$, which cancels identically in $\Delta_+ - \dot{\Delta}_+$).
+\item Differentiating along simultaneous dilation $\ell(t) = e^t\ell(0)$ ($\dot{\ell}_k = \ell_k$) gives, uniformly for all $(\ell_a, \ell_b, \ell_c) \in (0, 1/2] \times [0, 1/2]^2$ and all signs $(\sigma_b, \sigma_c) \in \{\pm 1\}^2$,
+\begin{equation}\label{eq:delta-radial}
+\Delta_+(\ell) - \dot{\Delta}_+(\ell) \;=\; \log\!\left(\frac{2}{\ell_a}\right) + 1 + r_+(\ell), \qquad |r_+(\ell)| \;\le\; 5.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) and (2): On the ideal triangle $T_1^+ = (\infty, 1, x_2)$, the mutually tangent horocycles centered at $1$ and $x_2$ have Euclidean radius $(x_2 - 1)/2$ and diameter $x_2 - 1$, placing the mutually tangent horocycle $H_\infty$ at $y_{\mathrm{Th}}^+ = x_2 - 1$. The shear relation $e^{s_{ca}} = (e^{\ell_a} - x_2)/(x_2 - 1)$ solves directly to $y_{\mathrm{Th}}^+ = (e^{\ell_a} - 1)/(1 + e^{s_{ca}})$. When $\ell_b > 0$, the lifted cuff $\gamma_b$ has endpoints $1$ and $u_2 > 0$ satisfying $X = \cosh d_{ab} = (u_2 + 1)/|u_2 - 1|$, whence $u_2 = \big(\frac{X+1}{X-1}\big)^{\eta_b}$ and $R_+ = \sqrt{u_2}$, giving \eqref{eq:delta-plus}.
+
+(3): Because $s_{ca}$ is homogeneous of degree $1$ ($\dot{s}_{ca} = s_{ca}$), we have $\dot{F}_1(\ell) = \frac{s_{ca} e^{s_{ca}}}{1 + e^{s_{ca}}} - \frac{\ell_a e^{\ell_a}}{e^{\ell_a} - 1}$. For $\ell_k \in [0, 1/2]$ (so $|s_{ca}| \le 3/4$), direct inspection gives $|F_1(\ell) - \log(2/\ell_a)| < 2$ and $|\dot{F}_1(\ell) + 1| < 2$. When $\ell_b > 0$, write $X = N/D$ with $N \ge 2$ and $D = \sinh(\ell_a/2)\sinh(\ell_b/2) \le \frac{1}{2}\ell_a\ell_b$ (so $X \ge 4/(\ell_a\ell_b) \ge 16$). Then $|F_2| \le (X - 1)^{-1} < 1/8$ and
+\[
+|\dot{F}_2| \;=\; \frac{X}{X^2 - 1}\left|\frac{\dot{N}}{N} - \frac{\dot{D}}{D}\right| \;\le\; \frac{2}{X}\!\left(\frac{1}{4} + 2.1\right) \;<\; \frac{3}{8}.
+\]
+Summing these bounds yields $|r_+(\ell)| \le 5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q5}]
+\emph{(1) $S = S_{1,1}$ and $S = S_{0,4}$.}
+Set $c_* := \inf_{|\ell - \ell_0| \le \ell_0/4} D(\ell/2) > 0$ on $S_{1,1}$ (respectively $D(\ell/4)$ on $S_{0,4}$, Lemma~\ref{lem:flat-face}), and for any $\tau_0 \in \RR$ define the open box
+\[
+U(\ell_0, \tau_0) \;:=\; \big\{(\ell, \tau) \in \cT(S) : |\ell - \ell_0| < \ell_0/4,\; |\tau - \tau_0| < c_*/3\big\}.
+\]
+Since the left Dehn twist $D_\gamma \in \Mod^+(S_{1,1})$ ($\tau \mapsto \tau + \ell$)---respectively the left half-twist $H_\gamma \in \Mod^+(S_{0,4})$ ($\tau \mapsto \tau + \ell/2$)---is a global $d_e$-isometry commuting with $E_{t\gamma}$, applying an integer power reduces $\sigma_0(t) = E_{t\gamma}(\ell_0, \tau_0)$ isometrically to $\tau_0 \in I(\ell_0) := [0, \ell_0]$ on $S_{1,1}$ (respectively $[0, \ell_0/2]$ on $S_{0,4}$). On the compact interval $\{\ell_0\} \times I(\ell_0)$, $\tau_0 \mapsto d_e((\ell_0, \tau_0), \partial U(\ell_0, \tau_0))$ is continuous and strictly positive \cite[Proposition~1.4]{HOPP24}, so
+\[
+r_0(\ell_0) \;:=\; \inf_{\tau_0 \in I(\ell_0)} d_e\big((\ell_0, \tau_0), \partial U(\ell_0, \tau_0)\big) \;>\; 0
+\]
+depends only on $\ell_0$, as does $T_0(\ell_0) := \min(c_*/4,\, r_0(\ell_0)/(2\ell_0)) > 0$.
+
+Fix $0 < T \le T_0(\ell_0)$. Then $\sigma_0([0, T]) \subset U(\ell_0, \tau_0)$, and the smooth calibration $\Phi(\ell, \tau) := \ell(\tau - 2\tau_0 - T)$ has Wolpert Hamiltonian vector field
+\[
+w_\Phi(\ell, \tau) \;=\; \big(\ell,\, 2\tau_0 + T - \tau\big) \;=\; \big(\ell,\, \tau + T - 2(\tau - \tau_0)\big).
+\]
+Throughout $U(\ell_0, \tau_0)$, $|T - 2(\tau - \tau_0)| \le \frac{1}{4}c_* + \frac{2}{3}c_* = \frac{11}{12}c_* < c_*$, so $w_\Phi(p) \in \conv\{w_-^*(p), w_+^*(p)\} \subseteq B_{\mathrm{Th}}(p)$ by Lemma~\ref{lem:flat-face}. Any curve $\sigma$ from $x_0$ to $E_{T\gamma}(x_0)$ that exits $U(\ell_0, \tau_0)$ has length $\mathrm{L}_e(\sigma) \ge r_0(\ell_0) > T\ell_0$, while any curve staying in $U(\ell_0, \tau_0)$ satisfies
+\[
+\mathrm{L}_e(\sigma) \;\ge\; \int_\sigma \wWP^S(w_\Phi, \dot{\sigma})\,ds \;=\; \Phi(\ell_0, \tau_0 + T) - \Phi(\ell_0, \tau_0) \;=\; T\ell_0 \;=\; \mathrm{L}_e(\sigma_0).
+\]
+Hence $\sigma_0|_{[0, T]}$ is a $d_e$-geodesic.
+
+\smallskip
+\noindent\emph{(2) General finite-type $S = S_{g,n}$ ($N \ge 1$).}
+For each sign vector $\epsilon \in \{\pm 1\}^N$, form a complete geodesic lamination $\lambda_\epsilon \supset \cP$ spiraling in opposite directions $+\epsilon_j$ on the left side $P_j^+$ and $-\epsilon_j$ on the right side $P_j^-$ of each cuff $\gamma_j \in \cP$ (spiraling toward opposite ends $\infty$ and $0$ of $\widetilde{\gamma}_j$ matches the induced pants boundary orientation on both sides, while the inversion $z \mapsto -1/z$ inverts height along $\overline{0\infty}$, so the two seam offsets $\Delta_+$ and $\Delta_-$ add rather than cancel in $s_j$). By Thurston's Stretch Theorem \cite[Theorem~4.1]{Thurston1998} (and Bonahon \cite[\S2--\S3]{Bonahon1996}), the stretch flow along $\lambda_\epsilon$ scales every pants shear and every closed-leaf horocyclic shift $s_j(x) := \log(y_{\mathrm{Th},j}^- / y_{\mathrm{Th},j}^+) = \tau_j + \epsilon_j(\Delta_+(\ell^+) + \Delta_-(\ell^-))$ by the exact factor $e^t$, with tangent vector $w_\epsilon(x)$ satisfying $\|w_\epsilon(x)\|_{\mathrm{Th},x} = 1$ and $d\log\ell_{\gamma_j}(w_\epsilon) = 1$ for every $j$. Differentiating $\tau_j(t) = e^t s_j(0) - \epsilon_j(\Delta_+(e^t\ell^+) + \Delta_-(e^t\ell^-))$ at $t = 0$ and applying Lemma~\ref{lem:pants-offset}(3) on both sides $P_j^+, P_j^-$ yields, for every $x$ with $\max_k \ell_k \le 1/2$ and every $\epsilon \in \{\pm 1\}^N$,
+\[
+v_{\epsilon, j}(x) \;:=\; \dot{\tau}_j(w_\epsilon(x)) - \tau_j \;=\; \epsilon_j\!\left(2\log\!\left(\frac{2}{\ell_j}\right) + 2\right) + e_{\epsilon, j}(x), \qquad |e_{\epsilon, j}(x)| \;\le\; 10.
+\]
+Choose $\ell_0 \in (0, 1/4]$ small enough that $R := 2\log(2/\ell_0) + 2 > 14$, and set $U := \{|\ell_j - \ell_0| < \ell_0/4,\; |\tau_j| < 1/2\;\forall j\}$. Throughout $U$, $v_\epsilon(x) = R\epsilon + e'_\epsilon(x)$ with $\|e'_\epsilon(x)\|_\infty \le 10 + 2\log(4/3) < 11 < R - 2$.
+
+We claim that the hypercube $[-2, +2]^N$ lies inside $\conv\{v_\epsilon(x) : \epsilon \in \{\pm 1\}^N\}$ for every $x \in U$. Indeed, if some $y \in [-2, +2]^N$ lay outside this compact convex hull, Hahn--Banach separation would give $a \in \RR^N \setminus \{0\}$ with $a \cdot y > \max_\epsilon a \cdot v_\epsilon(x)$; yet choosing $\epsilon_j := \sgn(a_j)$ gives
+\[
+a \cdot v_\epsilon(x) \;\ge\; (R - 11)\|a\|_1 \;>\; 2\|a\|_1 \;\ge\; a \cdot y,
+\]
+a contradiction. Finally, on $U$ consider the smooth calibration
+\[
+\Phi(\ell, \tau) \;:=\; \sum_{j=1}^N \ell_j(\tau_j - c_j T),
+\qquad
+w_\Phi(\ell, \tau) \;=\; \sum_{j=1}^N \Big(\ell_j\frac{\partial}{\partial\ell_j} + (c_j T - \tau_j)\frac{\partial}{\partial\tau_j}\Big).
+\]
+For $T > 0$ sufficiently small that $\max_j c_j T < 1/2$ and $T\ell_0\sum_j c_j < d_e(x_0, \partial U)$, the twist offset $c_j T - 2\tau_j$ lies in $(-2, +2)$ on $U$, whence $w_\Phi(x) \in \conv\{w_\epsilon(x)\} \subseteq B_{\mathrm{Th}}(x)$ throughout $U$. Integrating $d\Phi(\dot{\sigma}) = \wWP^S(w_\Phi, \dot{\sigma})$ via \eqref{eq:duality} proves that $\sigma_0|_{[0, T]}$ is a $d_e$-geodesic.
+\end{proof}
+
+\subsection{Obstructions to reversed geodesics}
+
+Regarding \cite[Question~1.15]{HOPP24} (whether the reverse of a $d_e$-geodesic can still be a $d_e$-geodesic), the natural symmetric candidate on $\cT(S_{1,1})$ is the rectangular axis $\{\tau = 0\}$, which is fixed pointwise by the reflection anti-isometry $\iota(\ell, \tau) = (\ell, -\tau)$. The following proposition rules out all sufficiently long near-cusp segments (near either cusp) and all rays along $\{\tau = 0\}$ in either direction.
+
+\begin{proposition}[Obstructions to reversed geodesics on $\cT(S_{1,1})$]\label{prop:q5b}
+\leavevmode
+\begin{enumerate}
+\item There exists $\ell_{\mathrm{crit}} > 0$ such that no segment $[\ell_1, \ell_2] \times \{0\} \subset \cT(S_{1,1})$ with $0 < \ell_1 \le \ell_2/1000$ and $\ell_2 \le \ell_{\mathrm{crit}}$ (nor its image under the modular transformation $J \in \Mod^+(S_{1,1})$, which acts as an involution on $\cT(S_{1,1})$ exchanging $\alpha$ with a dual curve meeting $\alpha$ once, nor any ray $(0, \ell_2] \times \{0\}$ or $[\ell_1, \infty) \times \{0\}$, nor the full rectangular axis $\{\tau = 0\}$) is a $d_e$-geodesic in either direction.
+\item If $g \in \Mod^+(S)$ has order $2$ on $\cT(S)$ and $\gamma : [0, L] \to \cT(S)$ is a $d_e$-geodesic satisfying $g(\gamma(t)) = \gamma(L - t)$, then the reversed path $\gamma^{\mathrm{rev}}(t) := \gamma(L - t) = g(\gamma(t))$ is also a $d_e$-geodesic.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) At $(\ell, 0) \in \cT(S_{1,1})$ with $\ell \ll 1$ and $L(\ell) := \log(4/\ell)$, test the tangent vector
+\[
+W_{\mathrm{vert}} \;:=\; -\frac{L(\ell)}{2}\,\ell\frac{\partial}{\partial\ell}\Big|_{\tau=0} \mp 2.05\,L(\ell)\frac{\partial}{\partial\tau}.
+\]
+Then $\wWP(W_{\mathrm{vert}}, (\pm 1, 0)) = +2.05\,L(\ell)$ and $d\log\ell_\alpha(W_{\mathrm{vert}}) = -L(\ell)/2 < 0$. For every crossing curve $\beta \in \cS(S_{1,1})$ ($q = i(\alpha, \beta) \ge 1$) with crossing angles $\theta_1, \dots, \theta_q$ and shears $u_j := |g_j| \ge 0$ ($|\cos\theta_j| = \tanh(u_j/2)$), applying Kerckhoff's cosine formula together with \eqref{eq:collar-var} (\cite[Lemma~4.2(1)--(2)]{Goel26A}, noting that $S_{1,1} \setminus \alpha = P(\ell, \ell, 0)$ has zero complementary moduli, so every orthogeodesic arc satisfies $\widetilde{h}_z(\rho_j) = 2\log 2 + O(\ell^2)$ and $|\ell\partial_\ell \widetilde{h}_z(\rho_j)| \le \ell^2$) yields
+\[
+d\ell_\beta(W_{\mathrm{vert}}) \;\le\; \sum_{j=1}^q \Big(L(\ell)\,h(u_j) + O\big(\ell^2\log(4/\ell)\big)\Big), \qquad h(u) \;:=\; 1 + (2.05 - 0.5 u)\tanh\!\left(\frac{u}{2}\right).
+\]
+Using $\tanh(u/2) \le u/2$ on $[0, 1.5]$, $e^2 < 7.5 \implies \tanh(1) < 13/17$, and $e^{2.2} < 9.5 \implies \tanh(1.1) < 17/21$, elementary bounds on the five intervals $[0, 1.5]$ ($h \le 1.975$), $[1.5, 2]$ ($h < 1.995$), $[2, 2.2]$ ($h < 1.85$), $[2.2, 4.1]$ ($h < 1.95$), and $[4.1, \infty)$ ($h \le 1$) verify $h(u) \le 1.995 < 2$ for all $u \ge 0$. Since each crossing segment has length $\ge 2L(\ell) + O(\ell^2)$, we obtain $d\ell_\beta(W_{\mathrm{vert}}) \le (1.995 + O(\ell^2)) q L(\ell) < \ell_\beta$ for all $\ell \in (0, \ell_{\mathrm{crit}}]$ (choosing $\ell_{\mathrm{crit}}$ with $L(\ell_{\mathrm{crit}}) > 2000$). Thus $\|W_{\mathrm{vert}}\|_{\mathrm{Th},(\ell,0)} \le 1$, so duality \eqref{eq:duality} gives $\|(\pm 1, 0)\|_{e,(\ell,0)} \ge 2.05\,L(\ell)$ and hence
+\[
+\mathrm{L}_e\big([\ell_1, \ell_2] \times \{0\}\big) \;\ge\; 2.045\,\ell_2 L(\ell_2)
+\]
+for all $0 < \ell_1 \le \ell_2/1000$ and $\ell_2 \le \ell_{\mathrm{crit}}$.
+
+To obtain a strictly shorter competitor, let $\bar{p} \in \partial\overline{\cT(S_{1,1})}$ be the cusp $\ell_\alpha = 0$. By reflection anti-isometry $\iota(\ell,\tau) = (\ell, -\tau)$, $\bar{d}_e((\ell,0), \bar{p}) = \bar{d}_e(\bar{p}, (\ell,0))$. Starting at $(\ell, 0)$, follow piecewise left earthquakes along $\beta_m = D_\alpha^m(\beta_0)$ (along which $\dot{\ell} = -\cos\theta < 0$ and $\dot{t} < 0$), switching $m \mapsto m + 1$ whenever the arclength shear $t := \tau + m\ell$ drops to $t_{\mathrm{opt}}(\ell) := \log(4L(\ell))$ (keeping $t \in [t_{\mathrm{opt}}, t_{\mathrm{opt}} + \ell]$). From the exact $S_{1,1}$ trace identity $\cosh(\ell_{\beta_m}/2) = \coth(\ell/2)\cosh(t/2)$, we have $\ell_{\beta_m} \le 2L(\ell) + t - 2\log 2 + 2e^{-t} + O(\ell^2)$ and $|\dot{\ell}| = \tanh(t/2)/\tanh(\ell_{\beta_m}/2) \ge 1 - 2e^{-t}$, whence $\ell_{\beta_m}/|\dot{\ell}| \le 2L(\ell) + \log L(\ell) + 1.5$ for $L(\ell) > 2000$. Integrating over $[0, \ell]$ (using $\int_0^\ell \log\log(4/r)\,dr \le \ell\log L(\ell) + \ell/L(\ell)$) gives
+\[
+\bar{d}_e\big((\ell, 0), \bar{p}\big) \;=\; \bar{d}_e\big(\bar{p}, (\ell, 0)\big) \;\le\; 2\ell L(\ell) + \ell\log L(\ell) + 4\ell.
+\]
+The triangle inequality through $\bar{p}$ therefore yields
+\[
+d_e\big((\ell_1, 0), (\ell_2, 0)\big) \;\le\; \bar{d}_e\big((\ell_1, 0), \bar{p}\big) + \bar{d}_e\big(\bar{p}, (\ell_2, 0)\big) \;\le\; 2.01\,\ell_2 L(\ell_2) \;<\; 2.045\,\ell_2 L(\ell_2),
+\]
+and identically with $\ell_1, \ell_2$ reversed. Applying the modular transformation $J \in \Mod^+(S_{1,1})$ yields the dual-cusp assertion.
+
+(2) Immediate because $g \in \Mod^+(S)$ is a $d_e$-isometry (Theorem~\ref{thm:isom}).
+\end{proof}
+
+\section{Geometry of Boundary Strata in Augmented Teichm\"uller Space}\label{sec:q4}
+
+Let $S = S_{g,n}$ ($N \ge 2$), let $\sigma = \{\alpha_1, \dots, \alpha_k\}$ be a nonempty disjoint multicurve on $S$, and write the non-pants connected components of $S \setminus \sigma$ as $\bigsqcup_{j=1}^m \Sigma_j$, so that the corresponding Weil--Petersson boundary stratum is
+\[
+\cS_\sigma \;\cong\; \cT(S \setminus \sigma) \;=\; \prod_{j=1}^m \cT(\Sigma_j) \;\subset\; \partial\overline{\cT(S)}.
+\]
+
+\subsection{Intrinsic \texorpdfstring{$\ell^1$}{l1}-sum formula and global upper bound}
+
+\begin{proposition}\label{prop:stratum-upper}
+\leavevmode
+\begin{enumerate}
+\item On $\cS_\sigma \cong \prod_{j=1}^m \cT(\Sigma_j)$, the intrinsic earthquake norm is the $\ell^1$-sum
+\[
+\|(v_1, \dots, v_m)\|_e^{\mathrm{int}} \;=\; \sum_{j=1}^m \|v_j\|_{e,\Sigma_j}, \qquad \|(w_1, \dots, w_m)\|_{\mathrm{Th}}^{\mathrm{int}} \;=\; \max_{1 \le j \le m} \|w_j\|_{\mathrm{Th},\Sigma_j},
+\]
+giving $d_e^{\mathrm{int}}((x_j), (y_j)) = \sum_{j=1}^m d_{e,\Sigma_j}(x_j, y_j)$.
+\item For all $\bar{x}, \bar{y} \in \cS_\sigma$, $\bar{d}_e(\bar{x}, \bar{y}) \le d_e^{\mathrm{int}}(\bar{x}, \bar{y})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Every $\lambda \in \cML(S \setminus \sigma)$ decomposes uniquely as $\sum_{j=1}^m \lambda_j$ with $\ell_{\bar{x}}(\lambda) = \sum_{j=1}^m \ell_{x_j}(\lambda_j)$; infimizing $\sum_j \mathrm{L}_{e,\Sigma_j}(c_j)$ over independent component paths gives $\sum_{j=1}^m d_{e,\Sigma_j}(x_j, y_j)$.
+
+(2) Given any piecewise earthquake path $\bar{x} = \bar{x}_1 \xrightarrow{E_{\lambda_1}} \cdots \xrightarrow{E_{\lambda_r}} \bar{x}_{r+1} = \bar{y}$ in $\cT(S \setminus \sigma)$, lifting it to interior points $x_{i,\varepsilon} \in \cT(S)$ with $\ell_{\alpha_a}(x_{i,\varepsilon}) \equiv \varepsilon \to 0^+$ preserves $\ell_{\alpha_a}$ along each leg and satisfies $\ell_{\lambda_i}(x_{i,\varepsilon}) \to \ell_{\lambda_i}(\bar{x}_i)$, so \cite[Theorem~1.7]{HOPP24} yields $\bar{d}_e(\bar{x}, \bar{y}) \le d_e^{\mathrm{int}}(\bar{x}, \bar{y})$.
+\end{proof}
+
+\subsection{Uniform crossing-arc derivative bound and proof of Theorem~\ref{thm:q4-inner}}
+
+The key analytic ingredient for exact infinitesimal coincidence on $\cS_\sigma$ is a uniform bound on the rate at which orthogeodesic footpoints move along pinching cuffs under an interior deformation holding all cuff lengths and twists of $\sigma$ fixed. We establish this via repeated hyperbolic reflection and the Ahlfors--Bers first variation formula (Figure~\ref{fig:ahlfors}).
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.82\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\fill[PriorGreen!35] (0, 0) -- (3.55, 0.87) arc[start angle=13.7, end angle=90, radius=3.65] -- cycle;
+
+\fill[PriorRed!75] (0, 0) -- (4.3, 1.05) -- (4.3, -1.05) -- cycle;
+\fill[PriorRed!75] (0, 0) -- (-4.3, 1.05) -- (-4.3, -1.05) -- cycle;
+\draw[ProvedRed!80, dashed, line width=0.8pt] (0, 0) -- (4.3, 1.05);
+\draw[ProvedRed!80, dashed, line width=0.8pt] (0, 0) -- (4.3, -1.05);
+\draw[ProvedRed!80, dashed, line width=0.8pt] (0, 0) -- (-4.3, 1.05);
+\draw[ProvedRed!80, dashed, line width=0.8pt] (0, 0) -- (-4.3, -1.05);
+
+\draw[->, line width=0.8pt] (-4.4, 0) -- (4.6, 0) node[right, font=\scriptsize] {$\RR$};
+\draw[->, line width=1.4pt, draw=ProvedRed] (0, -2.1) -- (0, 3.85);
+\node[left, font=\scriptsize\bfseries, text=ProvedRed] at (-0.12, 3.65) {$\widetilde{\alpha}_j^- = \overline{0\infty}$};
+
+\draw[ProvedGreen, line width=2.0pt] (0, 2.2) arc[start angle=90, end angle=0, radius=2.2];
+\fill[ProvedGreen] (0, 2.2) circle (2.4pt);
+\node[left, font=\scriptsize\bfseries, text=ProvedGreen] at (-0.10, 2.22) {$i$};
+\node[above right, font=\scriptsize\bfseries, text=ProvedGreen] at (1.35, 1.88) {$\widetilde{\rho}_j = \{|z|=1\}$};
+
+\draw[CurveBlue, line width=1.6pt] (1.35, 0) arc[start angle=180, end angle=0, radius=1.12];
+\fill[CurveBlue] (1.35, 0) circle (2.2pt);
+\fill[CurveBlue] (3.59, 0) circle (2.2pt);
+\node[below right, font=\scriptsize, text=CurveBlue, inner sep=2pt] at (1.36, -0.02) {$x_1$};
+\node[below, font=\scriptsize, text=CurveBlue, inner sep=2pt] at (3.62, -0.06) {$x_2$};
+\node[above, font=\scriptsize\bfseries, text=CurveBlue] at (2.82, 1.15) {$\widetilde{\alpha}_j^+$};
+
+\draw[ProvedRed, line width=0.9pt] (3.92, 0) arc[start angle=0, end angle=13.7, radius=3.92];
+\node[right, font=\scriptsize\bfseries, text=ProvedRed] at (4.00, 0.45) {$\theta_1 \le \tfrac{\pi}{2}M$};
+
+\node[anchor=west, align=left, font=\scriptsize, text=ProvedGreen!85!black] at (0.35, 2.90) {$H_1(\widetilde{\alpha}_j^-)$: $\tilde{f}_t \equiv \id$ ($\widehat{\nu} = 0$)};
+\node[align=center, font=\scriptsize\bfseries, text=ProvedRed!85!black] at (-2.75, 0.36) {$\supp(\widehat{\nu}) \subset \Omega_{\theta_1}$};
+\node[align=center, font=\scriptsize, text=OpenGray] at (-2.55, -1.45) {Schwarz reflection across $\RR$\\$\implies |\dot{u}_j^\pm| \le C_3 M\log(2/M)$};
+
+\end{tikzpicture}%
+}
+\caption{Lifted reflection geometry in the proof of Lemma~\ref{lem:ab-crossing}. Normalizing $\tilde{f}_t \equiv \id$ on the circumference-$1$ half-collar $H_1(\widetilde{\alpha}_j^-)$ and reflecting across $\partial\widetilde{z^\circ}$ and $\RR$ confines the Beltrami derivative $\widehat{\nu}$ to the narrow sector $\Omega_{\theta_1} = \{|\arg(\pm\zeta)| \le \theta_1\}$ ($\theta_1 \le \frac{\pi}{2}M$), giving $|\dot{u}_j^\pm| \le C_3 M\log(2/M)$ uniformly over all crossing arcs $\rho_j$.}
+\label{fig:ahlfors}
+\end{figure}
+
+\begin{lemma}[Uniform local crossing-arc derivative bound]\label{lem:ab-crossing}
+Complete $\sigma = \{\alpha_1, \dots, \alpha_k\}$ to a pants decomposition $\cP = \sigma \cup \cP'$ with Fenchel--Nielsen coordinates $((\ell_\alpha, \tau_\alpha)_{\alpha\in\sigma};\, \mathbf{u})$. Fix $\bar{x} \in \cS_\sigma$, a compact neighborhood $K_{\bar{x}} \subset \cT(S \setminus \sigma)$ of $\bar{x}$, and a constant coordinate vector $w = (0, 0; w_0)$ ($d\ell_\alpha(w) = d\tau_\alpha(w) = 0$ for $\alpha \in \sigma$). There exist $M_* = M_*(\bar{x}, K_{\bar{x}}) \in (0, 1/10)$ and $C_* = C_*(\bar{x}, K_{\bar{x}}, w_0) > 0$ (uniform as $w_0$ varies over any compact subset of $T\cT(S \setminus \sigma)$) such that for every $z \in \cT(S)$ with $\mathbf{u}(z) \in K_{\bar{x}}$ and $M := \max_{\alpha \in \sigma} \ell_\alpha(z) \le M_*$, and every $\mu \in \cS(S)$ with $i(\mu, \sigma) = r \ge 1$ cut along $\sigma$ into geodesic segments $a_1, \dots, a_r \subset z^\circ$ with orthogeodesic representatives $\rho_1, \dots, \rho_r$,
+\[
+d\ell_\mu(w) \;=\; \sum_{j=1}^r \dot{\mathrm{L}}(a_j), \qquad \dot{\mathrm{L}}(a_j) \;\le\; \|w_0\|_{\mathrm{Th},z^\circ}\,\widetilde{h}_z(\rho_j) + C_* M\log\!\left(\frac{2}{M}\right) \qquad (1 \le j \le r).
+\]
+\end{lemma}
+
+\begin{proof}
+Along a path $z(t)$ with velocity $w = (0, 0; w_0)$, hold each intersection point $p_j \in \mu \cap \sigma$ at its fixed Fenchel--Nielsen angular coordinate on its cuff; by first variation, $d\ell_\mu(w) = \sum_{j=1}^r \dot{\mathrm{L}}(a_j)$.
+
+\smallskip
+\noindent\emph{Step 1: Hyperbolic quadrilateral bound.}
+Put $d := d_\perp(\rho_j)$ and let $u_j^\pm(t)$ denote the signed distances along the cuffs from the orthogeodesic feet $q_j^\pm(t)$ to the fixed endpoints of $a_j$. From the exact quadrilateral identity $\cosh\mathrm{L}(a_j) = \cosh d\cosh u_j^-\cosh u_j^+ - \sinh u_j^-\sinh u_j^+$, we have
+\[
+\dot{\mathrm{L}}(a_j) \;=\; \frac{\partial\mathrm{L}}{\partial d}\dot{d} + \frac{\partial\mathrm{L}}{\partial u_j^-}\dot{u}_j^- + \frac{\partial\mathrm{L}}{\partial u_j^+}\dot{u}_j^+,
+\]
+with $|\partial\mathrm{L}/\partial u_j^\pm| \le 1$ and $0 < \frac{\partial\mathrm{L}}{\partial d} < 1 + (\cosh d - 1)^{-1} \le 1 + 4\sinh^2(M/2)e^{-\widetilde{h}_z(\rho_j)}$. Applying the universal simple-arc inequality \eqref{eq:arc-ineq} from \cite[Lemma~2.1]{Goel26A} together with $\sup_{h > 0} h e^{-h} = e^{-1}$ yields
+\[
+\frac{\partial\mathrm{L}}{\partial d}\dot{d} \;\le\; \|w_0\|_{\mathrm{Th},z^\circ}\,\widetilde{h}_z(\rho_j) + \frac{4}{e}\|w_0\|_{\mathrm{Th},z^\circ}\sinh^2\!\left(\frac{M}{2}\right).
+\]
+
+\smallskip
+\noindent\emph{Step 2: Uniform footpoint velocity $|\dot{u}_j^\pm| \le C_3 M\log(2/M)$ via Ahlfors--Bers.}
+Consider the compact core $K(z^\circ) := z^\circ \setminus \big(\bigcup_{\alpha \in \sigma} H_1(\alpha) \cup \bigcup_{\text{cusps}} H_1\big)$, bounded by circumference-$1$ half-collars $H_1(\alpha)$ and standard length-$1$ cusp horocycles $H_1$. As in Theorem~\ref{thm:q1}, these neighborhoods are pairwise separated by distance $\ge 2\log 2 - O(M^2) \ge 1$. Choose a smooth family of quasiconformal maps $f_t : z^\circ \to z(t)^\circ$ ($f_0 = \id$) equal to the identity in seam-referenced Fenchel--Nielsen coordinates on every $H_1(\alpha)$ and on every cusp end, with Beltrami coefficient $\mu(f_t) = t\nu + O(t^2)$ satisfying $\|\nu\|_\infty \le C_1(\bar{x}, K_{\bar{x}}, w_0)$ (uniform over compact sets of $w_0$ by linearity of $\nu$ in $w_0$).
+
+Lift the initial cuff $\alpha_j^-$ to $\widetilde{\alpha}_j^- = \overline{0\infty} \subset \HH^2$ and $\rho_j$ to the unit quarter-circle $\widetilde{\rho}_j = \{|z| = 1, \operatorname{Re} z > 0\}$, so that $H_1(\widetilde{\alpha}_j^-) = \{\arg z \in [\theta_1, \pi/2]\}$ with $\theta_1 = \arcsin(\ell_j^-) \le \frac{\pi}{2}M$. Normalize the lift $\tilde{f}_t \equiv \id$ on $H_1(\widetilde{\alpha}_j^-)$, and extend by repeated hyperbolic reflection across $\partial\widetilde{z^\circ}$ followed by Schwarz reflection across $\RR$ to a global quasiconformal family $\widehat{f}_t : \widehat{\CC} \to \widehat{\CC}$ fixing $0, i, -i, \infty$ with Beltrami derivative $\widehat{\nu}$ supported in the double sector $\Omega_{\theta_1} := \{|\arg(\pm\zeta)| \le \theta_1\}$ and $\|\widehat{\nu}\|_\infty \le C_1$ (post-composition by the moving anti-M\"obius reflections on the target leaves the Beltrami coefficient $\widehat{\mu}_t = t\widehat{\nu} + O(t^2)$ on $\widehat{\CC}$ independent of the target reflection and preserves $|\widehat{\mu}_t|$). By the Ahlfors--Bers first variation formula \cite[Chapter~V, \S C, Theorem~5]{Ahlfors1966},
+\[
+\dot{\widehat{f}}(x) \;=\; -\frac{x(x - i)}{\pi}\iint_{\Omega_{\theta_1}} \frac{\widehat{\nu}(\zeta)}{\zeta(\zeta - i)(\zeta - x)}\,dA(\zeta) \qquad (x \in \RR_{>0}).
+\]
+The endpoints $x_1 < 1 < x_2$ of the lifted target cuff $\widetilde{\alpha}_j^+$ satisfy $x_1 x_2 = 1$ and $x_2 - x_1 = 2/\sinh d$, whence $x_1, x_2 \in [1/2, 2]$. Because the deformed orthogeodesic has Euclidean radius $R(t) = \sqrt{x_1(t)x_2(t)}$, we obtain $\dot{u}_j^- = -\frac{1}{2}(\dot{\widehat{f}}(x_1)/x_1 + \dot{\widehat{f}}(x_2)/x_2)$. Splitting $\Omega_{\theta_1}$ into the four regions $\{|\zeta - x| \le 2\theta_1\}$, $\{2\theta_1 \le |\zeta - x| \le 1/4\}$, $\{|\zeta| \le 1/4\}$, and the exterior bounds $|\dot{\widehat{f}}(x)|$ by $C_{\mathrm{univ}} C_1 \theta_1\log(2/\theta_1)$ uniformly for $x \in [1/2, 2]$. Hence $|\dot{u}_j^\pm| \le C_3 M\log(2/M)$ uniformly over all $\rho_j$. Combining Steps~1 and~2 proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q4-inner}]
+The upper bound $\bar{d}_e \le d_e^{\mathrm{int}}$ is Proposition~\ref{prop:stratum-upper}(2). Fix $\bar{x} \in \cS_\sigma$, $\eta \in (0, 1/2)$, and let $\mathbb{S}_{\mathrm{Th}}(\bar{x}) := \{w_0 \in T_{\bar{x}}\cS_\sigma : \|w_0\|_{\mathrm{Th},\bar{x}}^{\mathrm{int}} = 1\}$. By compactness of $\mathbb{S}_{\mathrm{Th}}(\bar{x})$ and uniformity of $C_*$ in Lemma~\ref{lem:ab-crossing} (noting that every essential simple closed geodesic in $z^\circ$ avoids the standard collars of $\sigma$ and lies in the compact core where the hyperbolic metric varies smoothly down to $M = 0$, and $\cPML(S \setminus \sigma)$ is compact), choose a compact neighborhood $K_{\bar{x}} \ni \bar{x}$ in $\cT(S \setminus \sigma)$ and $M_1 \in (0, M_*]$ such that on $U := \{\mathbf{u}(z) \in \operatorname{int}(K_{\bar{x}}),\; \max_{\alpha \in \sigma}\ell_\alpha(z) < M_1\}$ we have $\|w_0\|_{\mathrm{Th},z^\circ} \le 1 + \eta$ and $C_* M_1\log(2/M_1) < 2\log\frac{1}{\sinh(M_1/2)}$ for every $w_0 \in \mathbb{S}_{\mathrm{Th}}(\bar{x})$. By Lemma~\ref{lem:ab-crossing}, for every $w = (0, 0; w_0)$ ($w_0 \in \mathbb{S}_{\mathrm{Th}}(\bar{x})$) and every crossing curve $\mu$,
+\[
+\dot{\mathrm{L}}(a_j) \;<\; (1 + \eta)\!\left(\widetilde{h}_z(\rho_j) + 2\log\frac{1}{\sinh(M/2)}\right) \;\le\; (1 + \eta)\,\mathrm{L}(a_j),
+\]
+so $\|w\|_{\mathrm{Th},z}^S \le 1 + \eta$ throughout $U \cap \cT(S)$.
+
+By uniform moving-basepoint convergence-symmetry \cite[Theorem~1.2]{Goel26A}, there exists a smaller neighborhood $U_0 \Subset U$ of $\bar{x}$ such that near-minimizing interior paths between any $\bar{y}, \bar{z} \in U_0 \cap \cS_\sigma$ remain inside $U \cap \cT(S)$. Integrating the exact $1$-form $dF_{w_0} = \wWP^S(w, \cdot)$ (where $F_{w_0}(z) := \wWP^{S\setminus\sigma}(w_0, \mathbf{u}(z))$) along such paths via \eqref{eq:duality} and taking the supremum over $w_0 \in \mathbb{S}_{\mathrm{Th}}(\bar{x})$ produces the simultaneous local lower bound
+\begin{equation}\label{eq:stratum-local-lb}
+\bar{d}_e(\bar{y}, \bar{z}) \;\ge\; \frac{1}{1 + \eta}\,\|\mathbf{u}(\bar{z}) - \mathbf{u}(\bar{y})\|_{e,\bar{x}}^{\mathrm{int}} \qquad \forall\,\bar{y}, \bar{z} \in U_0 \cap \cS_\sigma.
+\end{equation}
+Setting $\bar{y} = \bar{x}$ and $\bar{z} = c(t)$, dividing by $t \to 0^+$, and letting $\eta \to 0^+$ proves (1).
+
+For (2), \eqref{eq:stratum-local-lb} yields a local bi-Lipschitz inequality $\bar{d}_e(\bar{y}, \bar{z}) \ge c_K\|\mathbf{u}(\bar{z}) - \mathbf{u}(\bar{y})\|_{\mathrm{Eucl}}$ on every compact $K \subset \cS_\sigma$. Consequently, any $\bar{d}_e$-rectifiable curve $\gamma : [0, 1] \to \cS_\sigma$ parametrized at constant $\bar{d}_e$-speed $L = \mathrm{L}_{\bar{d}_e}(\gamma)$ is Euclidean-Lipschitz, hence differentiable almost everywhere by Rademacher's theorem, and satisfies $\|\gamma'(s)\|_{e,\gamma(s)}^{\mathrm{int}} \le L$ a.e.\ directly from \eqref{eq:stratum-local-lb} upon letting $h \to 0^+$ and $\eta \to 0^+$. Integrating gives $\mathrm{L}_{\bar{d}_e}(\gamma) \ge \int_0^1 \|\gamma'(s)\|_e^{\mathrm{int}}\,ds \ge d_e^{\mathrm{int}}(\gamma(0), \gamma(1))$, which together with Proposition~\ref{prop:stratum-upper}(2) proves (2). Part (3) is proved in Proposition~\ref{prop:q4-coarse} below.
+\end{proof}
+
+\subsection{Coarse equivalence and non-Lipschitz blowup of the Fenchel--Nielsen retraction}
+
+\begin{proposition}[Coarse and small-scale equivalence on strata]\label{prop:q4-coarse}
+On every boundary stratum $\cS_\sigma \subset \partial\overline{\cT(S)}$, $\bar{d}_e|_{\cS_\sigma}$ and $d_e^{\mathrm{int}}$ are quasi-isometric ($c_1 d_e^{\mathrm{int}} - c_2 \le \bar{d}_e|_{\cS_\sigma} \le d_e^{\mathrm{int}}$) and uniformly equivalent at small scales ($\bar{d}_e(\bar{x}_n, \bar{y}_n) \to 0 \iff d_e^{\mathrm{int}}(\bar{x}_n, \bar{y}_n) \to 0$).
+\end{proposition}
+
+\begin{proof}
+Immediate from \cite[Theorem~1.31]{HOPP24} (coarse equivalence of $\bar{d}_e$ and $\bar{d}_{\mathrm{WP}}$), Wolpert's theorem that $\cS_\sigma$ is totally geodesic in $\overline{\cT(S)}^{\mathrm{WP}}$ \cite{Wolpert2003}, \cite[Corollary~1.19]{HOPP24} on each component $\Sigma_j$, Proposition~\ref{prop:stratum-upper}(2), and \cite[Theorem~1.2]{Goel26A}.
+\end{proof}
+
+\begin{theorem}[Non-Lipschitz blowup of the Fenchel--Nielsen retraction]\label{thm:fn-blowup}
+On $S = S_{1,2}$ with separating curve $\alpha$ ($\cS_\alpha \cong \cT(S_{1,1})$) and essential curve $\beta \subset S_{1,1}$, the Fenchel--Nielsen retraction $\Pi_{\mathrm{FN}} : (\cT(S_{1,2}), d_e) \to (\cT(S_{1,1}), d_e^{\mathrm{int}})$, $(\ell_\alpha, \tau_\alpha, \ell_\beta, \tau_\beta) \mapsto (\ell_\beta, \tau_\beta)$, is not Lipschitz.
+\end{theorem}
+
+\begin{proof}
+At $x = (\ell, 0, L, 0)$ (with $\ell = \ell_\alpha$, $L = \ell_\beta$), consider the simple closed geodesic $\mu = a_1 \cup a_P$ crossing $\alpha$ twice orthogonally and disjoint from $\beta$, where $a_P$ lies in the twice-punctured pair of pants $P(\ell, 0, 0)$ and $a_1$ lies in $S_{1,1}^\ell \setminus \beta = P(\ell, L, L)$. By right-angled hexagon trigonometry, $\sinh(\ell(a_P)/2) = \csch(\ell/4)$ and $\sinh(\ell(a_1)/2) = \cosh(L/2)\csch(\ell/4)$, so $\ell_\mu = \ell(a_1) + \ell(a_P)$ satisfies $\partial_{\tau_\alpha}\ell_\mu = \partial_{\tau_\beta}\ell_\mu = 0$ at $\tau_\alpha = \tau_\beta = 0$. Therefore $\vfield_x(\mu)/\ell_\mu(x) = A(\ell, L)\vfield_x(\beta) - B(\ell, L)\vfield_x(\alpha)$ with $A(\ell, L) = \ell_\mu^{-1}\partial_L\ell_\mu$. While $\|\vfield_x(\mu)/\ell_\mu(x)\|_e^{S_{1,2}} = 1$, letting $\ell \to \infty$ gives
+\[
+\lim_{\ell \to \infty} \big\|d\Pi_{\mathrm{FN}}\big(\vfield_x(\mu)/\ell_\mu(x)\big)\big\|_e^{\mathrm{int}} \;=\; \lim_{\ell \to \infty} L A(\ell, L) \;=\; \frac{L}{2}\tanh\!\left(\frac{L}{4}\right) \;\longrightarrow\; +\infty \qquad (L \to \infty). \qedhere
+\]
+\end{proof}
+
+\subsection{Local ambient geodesicity of short stratum earthquakes on \texorpdfstring{$S_{1,2}$}{S1,2}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q4-local}]
+Work in Fenchel--Nielsen coordinates $(\ell_\alpha, \tau_\alpha; \ell_\beta, \tau_\beta)$ adapted to $\beta$ ($u := \ell_\beta/2$), and set $\delta_0 := \ell_0/4$, $c_* := \inf_{|\ell - \ell_0| \le \delta_0} D(\ell/2) > 0$ (Lemma~\ref{lem:flat-face}), and $g_* := \inf_{|\ell - \ell_0| \le \delta_0} g(\ell/2) > 0$, where $g(u) := \log(2\cosh u) - u\tanh u > 0$. On the neighborhood
+\[
+U \;:=\; \big\{z \in \overline{\cT(S_{1,2})} : \ell_\alpha(z) < M_0,\; |\ell_\beta(z) - \ell_0| < \delta_0,\; |\tau_\beta(z) - \tau_0| < c_*/3\big\}
+\]
+(with $M_0 > 0$ chosen below) and $0 < T \le c_*/4$, consider the smooth calibration
+\[
+\Phi(\ell_\beta, \tau_\beta) \;:=\; \ell_\beta(\tau_\beta - 2\tau_0 - T), \qquad w_\Phi(z) \;=\; (0, 0;\, \ell_\beta, \tau_\beta + s),
+\]
+where $s := T - 2(\tau_\beta - \tau_0)$ satisfies $|s| \le \frac{11}{12}c_* < D(\ell_\beta/2)$ throughout $U$.
+
+\smallskip
+\noindent\emph{Step 1: Bordered Thurston norm $\|w_\Phi\|_{\mathrm{Th},z^\circ} = 1$ on $z^\circ = S_{1,1}^M$ ($M = \ell_\alpha < M_0$).}
+Identify $\cPML(S_{1,1}) \cong \RR \cup \{\infty\}$ by slopes $p/q$ with $[\beta] = \infty$, and put $V_K := \{|p/q| \ge K\}$.
+\begin{itemize}
+\item \emph{High-slope curves $\gamma \in V_K \setminus \{\beta\}$ ($|p/q| \ge K$, $q = i(\gamma, \beta) \ge 1$):} Cutting $S_{1,1}^M$ along $\beta$ produces the pair of pants $P(M, 2u, 2u)$ with seam length $d_0(u, M)$ given by $\cosh d_0 = 2\kappa(u,M)^2 - 1$, where $\kappa(u, M) := \sqrt{\cosh^2 u + \sinh^2(M/4)}/\sinh u$. Cutting $\gamma$ along $\beta$ yields $q$ arcs $e_1, \dots, e_q$ in the seam homotopy class with $\cosh\mathrm{L}(e_j) = \cosh d_0\cosh u_j^-\cosh v_j + \sinh u_j^-\sinh v_j$ and Sturmian gluing $u_j^- + v_{j-1} = 2m_j u + \tau_\beta$ ($m_j \in \{\lfloor p/q\rfloor, \lceil p/q\rceil\}$). Assuming $p/q \ge K$ (the case $p/q \le -K$ is symmetric), let $\phi_j^\pm \in (0, \pi)$ denote the angles of $e_j$ to $\beta$ at its two endpoints, which obey $\sin\phi_j^- = \sinh d_0\cosh v_j / \sinh\mathrm{L}(e_j)$ (and symmetrically for $\sin\phi_j^+$) together with the uniform sandwich $[(\cosh d_0 + 1)\cosh u_j^-]^{-1} \le \cosh v_j/\sinh\mathrm{L}(e_j) \le [(\cosh d_0 - 1)\tanh(d_0)\cosh u_j^-]^{-1}$. Stationarity at the crossing realizing $m := \min_j\min(u_j^-, v_j)$ forces $\sin\phi_{j_0}^- = \sin\phi_{j_0 - 1}^+$, which yields $|v_{j_0 - 1}| \le |u_{j_0}^-| + \log(2 C_d)$ ($C_d := \frac{\cosh d_0}{(\cosh d_0 - 1)\tanh(d_0/2)}$); if $u_{j_0}^- \le 0$ then $2m_{j_0}u + \tau_\beta + |u_{j_0}^-| = v_{j_0 - 1} \le |u_{j_0}^-| + \log(2C_d)$, impossible for large $K$. Hence $\min_j\min(u_j^-, v_j) \ge K u - C_1(\bar{x}, \beta)$ uniformly on $U$ and $\mathrm{L}(e_j) = u_j^- + v_j + 2\log\kappa(u, M) + O(e^{-2Ku})$.
+
+Setting $\alpha_j := u_j^-(0)/(2u(0))$ and deforming the endpoints by $u_j^-(t) := 2u(t)\alpha_j + \frac{s}{2}t$ and $v_{j-1}(t) := 2m_j u(t) + \tau_\beta(t) - u_j^-(t)$ preserves gluing identically with $\dot{u}_j^- = u_j^- + \frac{s}{2} > 0$ and $\dot{v}_j = v_j + \frac{s}{2} > 0$. By first variation ($\partial\mathrm{L}/\partial u_j^-, \partial\mathrm{L}/\partial v_j \le 1$), each arc satisfies
+\[
+\dot{\mathrm{L}}(e_j) - \mathrm{L}(e_j) \;\le\; |s| + 2u\frac{\partial_u\kappa(u, M)}{\kappa(u, M)} - 2\log\kappa(u, M) + O(e^{-2Ku}).
+\]
+At $M = 0$, $2\log\kappa(u, 0) - 2u\frac{\partial_u\kappa(u,0)}{\kappa(u,0)} = D(u) + 2g(u) \ge D(u) + 2g_* > |s| + 2g_*$. Choosing $K = K_0(\bar{x}, \beta)$ sufficiently large and $M_1(\bar{x}, \beta) > 0$ sufficiently small yields $\dot{\mathrm{L}}(e_j) - \mathrm{L}(e_j) \le -g_* < 0$, so $d\log\ell_\gamma(w_\Phi) < 1$ for all $\gamma \in V_{K_0}\setminus\{\beta\}$ and $M < M_1$.
+\item \emph{Remaining curves $\gamma \notin V_{K_0}$:} At $M = 0$ on the compact set $\overline{U} \cap \cS_\alpha$, Lemma~\ref{lem:flat-face} gives $\|w_\Phi\|_{\mathrm{Th}}^{\mathrm{int}} = 1$ with $d\log\ell_\beta(w_\Phi) = 1$, and moreover $|s| < D(\ell_\beta/2)$ places $w_\Phi$ in the open interior of the flat face $[w_-^*, w_+^*] \subset \partial B_{\mathrm{Th}}(\bar{z})$ in the $2$-dimensional space $T_{\bar{z}}\cT(S_{1,1})$. By $2$-dimensional convexity, $d\log\ell_\beta = 1$ is the unique supporting functional of $B_{\mathrm{Th}}(\bar{z})$ at $w_\Phi$ (cf.\ \cite{HOP25}), forcing $[\beta]$ to be the unique maximizer of $d\log\ell_\gamma(w_\Phi)$ on $\cPML(S_{1,1})$. Compactness of $\cPML(S_{1,1}) \setminus V_{K_0}$ therefore gives $d\log\ell_\gamma(w_\Phi) \le 1 - \eta_0/2 < 1$ for all $M < M_2(\bar{x}, \beta, K_0) \le M_1$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Step 2: Ambient Thurston norm $\|w_\Phi\|_{\mathrm{Th},z}^{S_{1,2}} = 1$ and calibration.}
+Cutting any crossing curve $\mu \in \cS(S_{1,2})$ along $\alpha$ yields arcs in the unchanged pair of pants $P(\ell_\alpha, 0, 0)$ (zero length derivative) and arcs $a_j \subset S_{1,1}^M$. By Lemma~\ref{lem:ab-crossing} and Step~1, $\dot{\mathrm{L}}(a_j) \le \widetilde{h}_z(\rho_j) + C_* M\log(2/M) < \mathrm{L}(a_j)$ for all $M < M_0(\bar{x}, \beta) \le \min(M_2, M_*)$, so $\|w_\Phi\|_{\mathrm{Th},z}^{S_{1,2}} = 1$ identically on $U \cap \cT(S_{1,2})$.
+
+By \cite[Theorem~1.2]{Goel26A}, $r_0 := \bar{d}_e(\bar{x}, \partial U) > 0$. Set $T_1(\bar{x}, \beta) := \min(c_*/4,\, r_0/(2\ell_0)) > 0$. Any path approximating $\bar{d}_e(\bar{x}, E_{T\beta}(\bar{x}))$ that exits $U$ pays at least $r_0 > T\ell_0$, while any path staying in $U \cap \cT(S_{1,2})$ satisfies $\mathrm{L}_e(\sigma) \ge \Phi(\sigma(1)) - \Phi(\sigma(0)) \to T\ell_0$. Combining with Proposition~\ref{prop:stratum-upper}(2) yields equality.
+\end{proof}
+
+\begin{remark}
+The dependence of $T_1(\bar{x}, \beta)$ on $\beta$ in Theorem~\ref{thm:q4-local} is geometrically necessary: by Wolpert's global Weil--Petersson gradient bound $\|\nabla_{\mathrm{WP}}\ell_\beta\|_{\mathrm{WP}}^2 \ge (2/\pi)\ell_\beta$ \cite{Wolpert2008} (giving $\bar{d}_{\mathrm{WP}}(\cdot, \cS_\beta) \le \sqrt{2\pi\ell_\beta}$ for all $\ell_\beta > 0$), as $\ell_\beta(\bar{x}) \to \infty$ both $\bar{x}$ and $E_{T\beta}(\bar{x})$ lie within $O(\sqrt{\ell_\beta})$ in $\bar{d}_{\mathrm{WP}}$ of the $\beta$-node, so $\bar{d}_e(\bar{x}, E_{T\beta}(\bar{x})) \le C'\sqrt{\ell_\beta} < T\ell_\beta$ for any fixed $T > 0$.
+\end{remark}
+
+\section{Isometry Group and Symmetric Points of the Earthquake Norm}\label{sec:sym}
+
+We now prove Theorems~\ref{thm:isom} and \ref{thm:sym}, disproving and correcting \cite[Theorem~1.10]{HOPP24} and \cite[Theorem~1.33]{HOPP24} (summarized geometrically in Figure~\ref{fig:disproofs}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:isom}]
+By the infinitesimal rigidity proof of \cite[Theorem~1.10]{HOPP24}, every isometry of $(\cT(S), d_e)$ is induced by $\Mod^\pm(S)$; composing any anti-isometry with a fixed orientation-reversing mapping class $\iota \in \Mod^\pm(S) \setminus \Mod^+(S)$ yields an isometry, so every isometry or anti-isometry of $(\cT(S), d_e)$ is induced by $\Mod^\pm(S)$ (compare \cite[Theorem~1.7]{Pan2023} for the Thurston metric, where $\Mod^\pm(S)/K_S$ acts by isometries). It therefore suffices to separate orientation-preserving from orientation-reversing classes and identify the exact kernel $K_S := \ker(\Mod^+(S) \to \Aut(\cT(S)))$.
+
+Every orientation-reversing class $\iota \in \Mod^\pm(S) \setminus \Mod^+(S)$ reverses $\wWP^S$ and exchanges left earthquakes with right earthquakes; hence $\iota$ induces a global anti-isometry $d_e(\iota^* x, \iota^* y) = d_e(y, x)$ and acts nontrivially on $\cT(S)$. Because $d_e \neq d_e^\#$ by Theorem~\ref{thm:q1}, no orientation-reversing mapping class is an isometry of $(\cT(S), d_e)$.
+
+For $h \in \Mod^+(S)$, we have $h \in K_S$ if and only if $h$ is realized by a conformal automorphism on every marked Riemann surface of type $(g, n)$. By the standard classification of ineffective mapping classes (see \cite[Chapter~12]{FarbMargalit2012}, Earle--Kra \cite{EarleKra1974}, and Royden \cite{Royden1971}):
+\begin{itemize}
+\item For $g = 0$: $K_{S_{0,4}} = V_4 \cong \ZZ/2\ZZ \times \ZZ/2\ZZ$ (the Klein $4$-group of even double-transpositions of the $4$ punctures, each preserving the cross-ratio), while $K_{S_{0,n}} = \{1\}$ for all $n \ge 5$ (including $S_{0,5}$).
+\item For $g = 1$: $K_{S_{1,1}} = \ZZ/2\ZZ$ (generated by $z \mapsto -z$ on $E \setminus \{0\}$); $K_{S_{1,2}} = \ZZ/2\ZZ$ (generated on every twice-punctured elliptic curve $E \setminus \{p, q\}$ by the puncture-swapping hyperelliptic involution $\iota_{1,2}(z) = p + q - z$, unique on generic $E \setminus \{p, q\}$ with $p - q \notin E[2]$); and $K_{S_{1,n}} = \{1\}$ for all $n \ge 3$.
+\item For $g = 2$: $K_{S_{2,0}} = \ZZ/2\ZZ$ (the hyperelliptic involution) and $K_{S_{2,n}} = \{1\}$ for all $n \ge 1$.
+\item For $g \ge 3$: $K_{S_{g,n}} = \{1\}$ for all $n \ge 0$.
+\end{itemize}
+This yields both parts of Theorem~\ref{thm:isom}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sym}]
+The equivalence $(1) \iff (2)$ holds by symplectic polar duality \eqref{eq:duality}, and $(3) \implies (1)$ holds because every $g \in \Mod^+(S)$ fixing $x$ induces a linear isometry $dg_*$ of $(T_x\cT(S), \|\cdot\|_{e,x})$.
+
+\smallskip
+\noindent\emph{Proof of $(1) \implies (3)$.}
+Assume $\|\cdot\|_{e,x}$ is symmetric, so $-I$ is a linear isometry of $(T_x\cT(S), \|\cdot\|_{e,x})$ and hence of $(T_x\cT(S), \|\cdot\|_{\mathrm{Th},x})$. By infinitesimal rigidity of the earthquake and Thurston norms (\cite[Corollary~6.3 and Theorem~6.4]{HOPP24}, resting on H.~Pan \cite[Theorem~1.4 and Proposition~4.3]{Pan2023} and Huang--Ohshika--Papadopoulos \cite[Theorems~1.1, 1.8, and~1.15]{HOP25}, valid for every finite-type hyperbolic surface $S$ including $S_{1,2}$), $-I$ is induced by a mapping class $h \in \Mod^\pm(S)$ satisfying
+\[
+\frac{\vfield_x(h(\lambda))}{\ell_x(h(\lambda))} \;=\; -\frac{\vfield_x(\lambda)}{\ell_x(\lambda)},
+\qquad\text{i.e.,}\qquad
+d\log\ell_{h(\lambda)}\big|_x \;=\; -d\log\ell_\lambda\big|_x
+\]
+for all $\lambda \in \cML(S) \setminus \{0\}$. Applying this identity twice gives $h^2 \in K_S$, so $h_*^2 = \id$ on $\cT(S)$.
+
+We first verify that $h_*(x) = x$. Suppose for contradiction that $x' := h_*(x) \neq x$, and let $\sigma : [-1, 1] \to \cT(S)$ be the unique Weil--Petersson geodesic from $x$ to $x'$ with midpoint $m := \sigma(0)$ (so $h_*(\sigma(t)) = \sigma(-t)$ and $dh_*(\sigma'(0)) = -\sigma'(0)$). Because the continuous function $[\lambda] \mapsto d\ell_\lambda|_m(\sigma'(0))/\ell_m(\lambda)$ on the connected sphere $\cPML(S) \cong S^{2N-1}$ is odd under $h$, it vanishes at some $[\lambda_*]$. By Wolpert's strict Weil--Petersson convexity of geodesic length functions \cite[Theorem~1.1]{Wolpert2008}, the function $f(t) := \ell_{\lambda_*}(\sigma(t))$ satisfies $f'(0) = 0 \implies f'(-1) < 0 < f'(+1)$. Yet $d\log\ell_{h(\lambda_*)}|_x(\sigma'(-1)) = -d\log\ell_{\lambda_*}|_x(\sigma'(-1))$ yields $-f'(+1)/f(+1) = -f'(-1)/f(-1)$, contradicting the opposite signs of $f'(-1)$ and $f'(+1)$. Hence $h_*(x) = x$, and therefore $\vfield_x(h(\lambda)) = -\vfield_x(\lambda)$ for all $\lambda$.
+
+Next we rule out orientation-reversing $h$. If $h \in \Mod^\pm(S) \setminus \Mod^+(S)$, then $h$ sends left earthquakes to right earthquakes, so $dh_*(\vfield_x(\lambda)) = -\vfield_x(h(\lambda)) = +\vfield_x(\lambda)$ for every $\lambda \in \cML(S)$, forcing $dh_* = +I$. This is impossible because an orientation-reversing mapping class acts antiholomorphically ($dh_* \circ J = -J \circ dh_*$) and anti-symplectically ($h_*^*\wWP^S = -\wWP^S$) on $T_x\cT(S) \neq 0$. Thus $h \in \Mod^+(S)$ and $dh_* = -I$.
+
+\smallskip
+\noindent\emph{Proof of $(3) \iff (4)$.}
+Let $g \in \Aut^+(S, x)$ realize $g \in \Mod^+(S)$ with $g^2 \in K_S$ and $dg_* = -I$, and let $d := \operatorname{ord}(g)$ in $\Aut^+(S, x)$. By Theorem~\ref{thm:isom}:
+\begin{itemize}
+\item if $S \notin \{S_{1,1}, S_{1,2}, S_{0,4}, S_{2,0}\}$, then $K_S = \{1\}$, so $d = 2$;
+\item on $S_{1,2}$, $g^2$ fixes both punctures (being the square of a permutation of $2$ elements), so $g^2 \neq \iota_{1,2}$, forcing $g^2 = 1$ and $d = 2$;
+\item on $S \in \{S_{1,1}, S_{0,4}, S_{2,0}\}$, $d \in \{2, 4\}$.
+\end{itemize}
+Since $\dim_{\CC}\cT((S,x)/\langle g\rangle) = \dim_{\CC}\operatorname{Fix}(dg_*) = 0$, the quotient orbifold $\mathcal{O} := (S,x)/\langle g\rangle$ is a hyperbolic triangle orbifold $(0; m_1, m_2, m_3)$ with each $m_i \in \{m \mid d\} \cup \{\infty\}$ (at least one $\infty$ iff $n \ge 1$) and Riemann--Hurwitz formula
+\[
+\chi(S) \;=\; d\left(2 - \sum_{i=1}^3 \left(1 - \frac{1}{m_i}\right)\right) \;<\; 0.
+\]
+
+\emph{Case $d = 2$ ($m_i \in \{2, \infty\}$).} Hyperbolicity ($\chi_{\mathrm{orb}} < 0$) allows only two signatures:
+\begin{enumerate}
+\item $(0; 2, \infty, \infty)$ ($\chi_{\mathrm{orb}} = -1/2$, $\chi(S) = -1$): filling in the $2$ cusps yields a connected degree-$2$ cover $\bar{S}_g \to \PP^1$ branched at the order-$2$ cone point plus an odd number (hence exactly $1$) of the $2$ cusps---$2$ branch points in total, forcing $g = 0$ and $n = 1 + 2 = 3$, i.e.\ $S = S_{0,3}$ (excluded by $6g - 6 + 2n \ge 2$; note the hyperelliptic quotient of $S_{1,1}$ is $(0; 2, 2, 2, \infty)$, not $(0; 2, \infty, \infty)$).
+\item $(0; \infty, \infty, \infty)$ ($\chi_{\mathrm{orb}} = -1$, $\chi(S) = -2$): filling in the $3$ cusps yields a connected degree-$2$ cover $\bar{S}_g \to \PP^1$ branched at a positive even number (hence exactly $2$) of the $3$ cusps, giving $g = 0$ and $n = 1 + 1 + 2 = 4$, forcing $S = S_{0,4}$ uniquely (ruling out $S_{1,2}$ and $S_{2,0}$). Up to $\PSL(2, \CC)$, this cover is $w = z^2$ on the square $4$-punctured sphere $\widehat{\CC} \setminus \{0, \infty, 1, -1\} \cong \widehat{\CC} \setminus \{\pm 1, \pm i\}$ (cross-ratio $\lambda = -1$) with deck involution $g(z) = -z \notin V_4$ swapping $\pm 1$ ($\lambda \mapsto 1/\lambda$, $dg_*(-1) = -I$), lying in the exact same $\Mod^+$-orbit as the $d = 4$ realization below.
+\end{enumerate}
+
+\emph{Case $d = 4$ ($S \in \{S_{1,1}, S_{0,4}, S_{2,0}\}$, $m_i \in \{2, 4, \infty\}$).}
+\begin{enumerate}
+\item $S = S_{1,1}$ ($\chi = -1$, $n = 1 \implies \sum_{i=1}^3(1 - 1/m_i) = 9/4$ with at least one $\infty$): unique signature $(0; 2, 4, \infty)$ (ruling out closed $(0; 4, 4, 4)$), uniquely realized by the square $1$-punctured torus $x_0 = i$ ($g(z) = -1/z$, $dg_*(i) = -I$).
+\item $S = S_{0,4}$ ($\chi = -2$, $n = 4 \implies \sum_{i=1}^3(1 - 1/m_i) = 5/2$ with at least one $\infty$): leaves $(0; 2, \infty, \infty)$---impossible on $S_{0,4}$ since any order-$4$ subgroup of $\PSL(2,\CC)$ is conjugate to $\langle z \mapsto iz\rangle$, which has no order-$2$ stabilizer point on $\widehat{\CC}$---and $(0; 4, 4, \infty)$, uniquely realized by $g(z) = iz$ on the square $4$-punctured sphere $\widehat{\CC} \setminus \{\pm 1, \pm i\}$ ($dg_* = -I$).
+\item $S = S_{2,0}$ ($\chi = -2$, $n = 0$, $m_i \in \{2, 4\}$): requires $\sum_{i=1}^3(1 - 1/m_i) = 5/2$, impossible since $\max_{m_i \in \{2, 4\}}\sum_{i=1}^3(1 - 1/m_i) = 9/4 < 5/2$.
+\end{enumerate}
+Conversely, both square surfaces admit the exhibited $g \in \Mod^+(S)$ with $dg_* = -I$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Together with our companion paper \cite{Goel26A} (which establishes geodesic convexity of $(\cT(S), d_e)$ and moving-basepoint convergence-symmetry across every finite-type hyperbolic surface), the results proved here settle the main structural questions posed in \cite{HOPP24} and \cite{SOPE26}. Two subtle global problems remain genuinely open and merit further investigation:
+
+\begin{enumerate}
+\item \emph{Global restriction of $\bar{d}_e$ to boundary strata (\cite[Question~1.26]{HOPP24}).} Theorems~\ref{thm:q4-inner} and \ref{thm:q4-local} prove that $\bar{d}_e|_{\cS_\sigma}$ coincides with $d_e^{\mathrm{int}}$ infinitesimally, as an induced inner path metric, and along short stratum earthquakes on $S_{1,2}$, while Theorem~\ref{thm:fn-blowup} rules out Lipschitz Fenchel--Nielsen retractions. Whether a macroscopic excursion deep into the thick part of $\cT(S)$ can ever yield $\bar{d}_e(\bar{x}, \bar{y}) < d_e^{\mathrm{int}}(\bar{x}, \bar{y})$ for distant points $\bar{x}, \bar{y} \in \cS_\sigma$ remains open. Motivated by the unbounded non-Lipschitz blowup in Theorem~\ref{thm:fn-blowup} at large cuff lengths, we suspect that thick-part shortcuts may occur in the macroscopic regime, whereas equality holds locally on every stratum.
+\item \emph{Reversible $d_e$-geodesics (\cite[Question~1.15]{HOPP24}).} Proposition~\ref{prop:q5b} rules out long near-cusp segments (near either cusp) and all rays along the rectangular axis $\{\tau = 0\} \subset \cT(S_{1,1})$ in both directions, and provides an involution criterion for reversible geodesics. It remains open whether any non-trivial $d_e$-geodesic segment in $\cT(S)$ remains a $d_e$-geodesic when reversed.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}
+
+\bibitem{Ahlfors1966}
+L.~V.~Ahlfors, \emph{Lectures on Quasiconformal Mappings}, Van Nostrand Mathematical Studies, no.~10, D.~Van Nostrand Co., Princeton, NJ, 1966 (2nd ed., Univ.\ Lecture Ser., vol.~38, Amer.\ Math.\ Soc., Providence, RI, 2006).
+
+\bibitem{BarbotFillastre2020}
+T.~Barbot and F.~Fillastre, \emph{Quasi-Fuchsian co-Minkowski manifolds}, in: \emph{In the Tradition of Thurston} (K.~Ohshika and A.~Papadopoulos, eds.), Springer, Cham, 2020, pp.~645--703.
+
+\bibitem{BarNatan23}
+A.~Bar-Natan, \emph{Geodesic Envelopes in the Thurston Metric on Teichm\"uller Space}, arXiv:2311.03709 (2023).
+
+\bibitem{BOP25}
+A.~Bar-Natan, K.~Ohshika, and A.~Papadopoulos, \emph{Convex structures of the unit tangent spheres in Teichm\"uller space}, arXiv:2503.20404 (2025).
+
+\bibitem{Bonahon1996}
+F.~Bonahon, \emph{Shearing hyperbolic surfaces, bending pleated surfaces and Thurston's symplectic form}, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{5} (1996), no.~2, 233--297.
+
+\bibitem{Buser1992}
+P.~Buser, \emph{Geometry and Spectra of Compact Riemann Surfaces}, Modern Birkh\"auser Classics, Birkh\"auser Boston, 2010 (reprint of the 1992 edition).
+
+\bibitem{DLRT20}
+D.~Dumas, A.~Lenzhen, K.~Rafi, and J.~Tao, \emph{Coarse and fine geometry of the Thurston metric}, Forum Math.\ Sigma \textbf{8} (2020), Paper No.~e28, 58 pp.
+
+\bibitem{EarleKra1974}
+C.~J.~Earle and I.~Kra, \emph{On isometries between Teichm\"uller spaces}, Duke Math.\ J.\ \textbf{41} (1974), no.~3, 583--591.
+
+\bibitem{FarbMargalit2012}
+B.~Farb and D.~Margalit, \emph{A Primer on Mapping Class Groups}, Princeton Mathematical Series, vol.~49, Princeton University Press, Princeton, NJ, 2012.
+
+\bibitem{Goel26A}
+D.~Goel, \emph{Thurston's earthquake metric on Teichm\"uller space is geodesically convex}, companion preprint, \href{https://doi.org/10.5281/zenodo.24971790}{doi:10.5281/zenodo.24971790} (December 2026).
+
+\bibitem{HOP25}
+Y.~Huang, K.~Ohshika, and A.~Papadopoulos, \emph{The infinitesimal and global Thurston geometry of Teichm\"uller space}, J.\ Differential Geom.\ \textbf{131} (2025), no.~2, 311--400 (arXiv:2111.13381).
+
+\bibitem{HOPP24}
+Y.~Huang, K.~Ohshika, H.~Pan, and A.~Papadopoulos, \emph{The earthquake metric on Teichm\"uller space}, arXiv:2404.19515 (2024).
+
+\bibitem{Kerckhoff1983}
+S.~P.~Kerckhoff, \emph{The Nielsen realization problem}, Ann.\ of Math.\ (2) \textbf{117} (1983), no.~2, 235--265.
+
+\bibitem{Pan2023}
+H.~Pan, \emph{Local rigidity of the Teichm\"uller space with the Thurston metric}, Sci.\ China Math.\ \textbf{66} (2023), no.~8, 1751--1766.
+
+\bibitem{Royden1971}
+H.~L.~Royden, \emph{Automorphisms and isometries of Teichm\"uller space}, in: \emph{Advances in the Theory of Riemann Surfaces}, Ann.\ of Math.\ Stud., no.~66, Princeton Univ.\ Press, 1971, pp.~369--383.
+
+\bibitem{SOPE26}
+\.{I}.~Sa\u{g}lam, K.~Ohshika, A.~Papadopoulos, and S.~Eyido\u{g}an, \emph{Convergence-Symmetric Metric Spaces}, arXiv:2606.16402 (2026).
+
+\bibitem{Thurston1998}
+W.~P.~Thurston, \emph{Minimal stretch maps between hyperbolic surfaces}, arXiv:math/9801039 (1998); published in \emph{Collected Works of William P.~Thurston}, Vol.~I, Amer.\ Math.\ Soc., Providence, RI, 2022, pp.~533--585.
+
+\bibitem{Wolpert1982}
+S.~Wolpert, \emph{The Fenchel--Nielsen deformation}, Ann.\ of Math.\ (2) \textbf{115} (1982), no.~3, 501--528.
+
+\bibitem{Wolpert1983}
+S.~Wolpert, \emph{On the symplectic geometry of deformations of a hyperbolic surface}, Ann.\ of Math.\ (2) \textbf{117} (1983), no.~2, 207--234.
+
+\bibitem{Wolpert2003}
+S.~A.~Wolpert, \emph{Geometry of the Weil--Petersson completion of Teichm\"uller space}, in: \emph{Surveys in Differential Geometry}, Vol.~VIII, Int.\ Press, Somerville, MA, 2003, pp.~357--393.
+
+\bibitem{Wolpert2008}
+S.~A.~Wolpert, \emph{Behavior of geodesic-length functions on Teichm\"uller space}, J.\ Differential Geom.\ \textbf{79} (2008), no.~2, 277--334.
+
+\end{thebibliography}
+
+\end{document}
