@@ -1,19 +1,35 @@
-# Thurston's earthquake metric has unbounded asymmetry, and short earthquakes are geodesics
+# Thurston's Earthquake Metric Asymmetry and Short Geodesics — Lean 4 Formalization
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.62 (First version: December 8, 2026)  
-**MSC 2020:** Primary 30F60, 32G15; Secondary 30F10, 52A21  
-**Companion paper:** *Thurston's earthquake metric on Teichmüller space is geodesically convex* ([doi:10.5281/zenodo.24971790](https://doi.org/10.5281/zenodo.24971790))
+**Author:** Dave Goel  
+**Paper version:** v1.62 (December 8, 2026)  
+**Paper:** *Thurston's earthquake metric has unbounded asymmetry, and short earthquakes are geodesics* (21 pp.)  
+**Paper DOI:** https://doi.org/10.5281/zenodo.24972922 (v1.62: https://doi.org/10.5281/zenodo.24972923)  
+**Hexagon:** https://hexagonmath.org/2612.00803
 
-## Abstract
+## Scope of the Lean 4 Formalization
 
-We resolve several open questions on the global and infinitesimal geometry of Thurston's earthquake metric on Teichmüller space posed by Huang, Ohshika, Pan, and Papadopoulos, and disprove and correct two theorems from their work (Theorems 1.10 and 1.33). For every finite-type hyperbolic surface, we prove that the left and right earthquake metrics are not bi-Lipschitz equivalent, exhibiting logarithmic asymmetry blowup near every pinching boundary, and we construct explicit short left earthquake segments that are minimizing geodesics. On every Weil–Petersson boundary stratum, we prove that the induced inner path metric of the extended earthquake distance coincides with the intrinsic earthquake metric; on the twice-punctured torus, we further establish local ambient geodesicity for short stratum earthquakes and show that the Fenchel–Nielsen retraction fails to be Lipschitz. Finally, disproving and correcting prior theorems on isometries and strict asymmetry, we determine the exact isometry and anti-isometry group and classify every point where the earthquake and Thurston norms are symmetric.
+This branch carries a **100% unconditional** Apache-2.0 Lean 4.35.0 formalization of **22 theorems** across **14 zero-sorry proof modules** (`lean/Earthquake.lean`, `12` submodules under `lean/Earthquake/`, and `lean/RegistrySolution.lean`; `16` `.lean` files total) from *Thurston's earthquake metric has unbounded asymmetry, and short earthquakes are geodesics* (`v1.62`):
 
-## Files
+- **Ten standalone unconditional Palomar Comparator targets (`lean/RegistryChallenge.lean`, 103 lines, pure Mathlib, zero external hypotheses, `"definition_names": []`, 10 deliberate statement-side `sorry` placeholders):**
+  1. **Theorem 1.6 (once-punctured-torus modular model):** `Earthquake.torus_square_orbit` — a point `z` in the upper half-plane has an `SL(2, ℤ)` stabilizer with complex derivative `-1` iff `z` lies in the `SL(2, ℤ)`-orbit of `i`.
+  2. **Theorem 1.5 (coordinate action kernels):** `Earthquake.torus_action_kernel` (`SL(2, ℤ)` action kernel `{±1}` on the upper half-plane) and `Earthquake.cross_ratio_kernel` (Klein four-group `V_4` of puncture permutations preserving the 4-point cross-ratio).
+  3. **Lemma 4.1(1) (exact Penner-shear flat-face theorem):** `Earthquake.markoff_shears` (Markoff cubic identity) and `Earthquake.stretch_endpoints` (strict positivity `0 < width u`, eventual existence and uniqueness of Penner-shear derivative solutions, and limits `(u, t ± width u)` as `k → ±∞`).
+  4. **Theorem 1.2(2) (convex-hull perturbation step):** `Earthquake.twist_cube` — perturbed hypercube vertices of radius `R` with coordinate error `≤ E` contain the radius-`r` cube in their convex hull whenever `0 ≤ r` and `r + E ≤ R`.
+  5. **Theorem 1.1 (collar calculation & divergence):** `Earthquake.collar_dilation` (exact radial logarithmic stretch derivative `1 / (ε √(1 - ε²) collar ε)` and nonpositive angular derivative) and `Earthquake.collar_divergence` (`√(1 - ε²) collar ε / log(2/ε) → 1` and `→ +∞` as `ε → 0⁺`).
+  6. **Theorem 5.4 (non-Lipschitz blowup of the Fenchel–Nielsen retraction):** `Earthquake.retraction_blowup` (limit `(L/2) tanh(L/4)` as `a → +∞` and unboundedness over `L > 0`).
+  7. **Proposition 4.3(1) (crossing-angle bound):** `Earthquake.crossing_angle_bound` (`1 + (2.05 - u/2) tanh(u/2) ≤ 1.995` for all `u ≥ 0`).
+- **Twelve supporting unconditional theorems (`lean/Earthquake/`):** prove `tanh_monotone`, `collar_identities`, `warped_collar_stretch`, `width_pos`, `endpoint_decay`, `shear_determinant`, `cross_ratio_anharmonic`, `harmonic_square_points`, `mobius_derivative`, `hexagon_offset`, `pants_radial_estimate` (uniform error bound `5` in **Lemma 4.2(3)**), and `crossing_length_derivative`.
 
-- `earthquake_079B_v1.62_85c9486d.pdf` — Compiled preprint (21 pages, 5 figures; MD5 `85c9486dd88d7eb1dacb5a51a0d35787`).
-- `earthquake_079B_v1.62.tex` — Self-contained LaTeX source (`pdflatex` builds identically to the PDF; MD5 `30c06307a62b760a41719d5b7a9da154`).
+All `14` proof modules (`Earthquake.lean`, `Earthquake/*`, `RegistrySolution.lean`) build with **zero `sorry`, zero custom Lean axioms, and zero `native_decide`**, depending strictly on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `lean/RegistryChallenge.lean` is statement-side Comparator scaffolding containing `10` deliberate `sorry` placeholders.
 
-## Rights
+**Not formalized in Lean:** Surface-level Teichmüller identifications, earthquake and Thurston norms on general measured laminations, global surface-level non-reversibility (**Theorem 1.1** global), global short earthquake geodesicity (**Theorem 1.2** global), Weil–Petersson boundary-stratum metric coincidence (**Theorem 1.3**, **Proposition 5.1**, **Lemma 5.2**, **Proposition 5.3**), local ambient geodesicity (**Theorem 1.4**), global mapping-class-group isometry classification (**Theorem 1.5** global), and general-surface symmetric-norm classification (**Theorem 1.6** general surfaces).
 
-All rights reserved.
+## What is in this repository
+
+- `lean/` — Lean 4.35.0 library (`Earthquake/`, `12` submodules + `Earthquake.lean`), standalone Palomar challenge and solution (`RegistryChallenge.lean`, `RegistrySolution.lean`), `comparator.json`, `formalization.yaml`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, `AUDIT.md`, `AUDIT_NOTES.md`, `WHAT_TO_READ.md`, and verification scripts (`scripts/check.sh`, `scripts/audit.py`, `scripts/kernel_replay.sh`).
+- `.github/workflows/palomar-preflight.yml` — Palomar mechanical preflight workflow.
+- `LICENSE`, `NOTICE` — Apache License, Version 2.0.
+
+## License
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0. See `LICENSE` and `NOTICE`.

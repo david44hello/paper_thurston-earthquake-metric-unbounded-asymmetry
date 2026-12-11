@@ -1,0 +1,252 @@
+version: v0.4
+project:
+  name: >-
+    Thurston Earthquake Metric Asymmetry, Penner-Shear Flat Faces, Collar Dilation, Retraction
+    Blowup, and Modular Symmetry Engines
+  description: >-
+    A 100% unconditional Lean 4.35.0 formalization of twenty-two theorems across fourteen
+    zero-sorry proof modules (lean/Earthquake.lean, 12 submodules under lean/Earthquake/, and
+    lean/RegistrySolution.lean; 16 .lean files total) from "Thurston's earthquake metric has
+    unbounded asymmetry, and short earthquakes are geodesics" (Dave Goel, v1.62, 21 pp.). The
+    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 103 lines, 10
+    deliberate statement-side sorry placeholders) compares ten 100% unconditional headline theorems
+    with exact definition matching strictly on Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound): (1) Earthquake.torus_square_orbit (Theorem 1.6(3)-(4), modular
+    model: SL(2,Z) stabilizer with derivative -1 iff z is in the SL(2,Z)-orbit of i); (2)-(3)
+    Earthquake.torus_action_kernel and Earthquake.cross_ratio_kernel (Theorem 1.5 coordinate
+    action kernels {+/-1} and Klein V_4); (4)-(5) Earthquake.markoff_shears and
+    Earthquake.stretch_endpoints (Lemma 4.1(1): Markoff cubic trace identity and Penner-shear
+    derivative limits (u, t +/- width u)); (6) Earthquake.twist_cube (Theorem 1.2(2) convex-hull
+    step: perturbed radius-R hypercube contains radius-r cube for r + E <= R); (7)-(8)
+    Earthquake.collar_dilation and Earthquake.collar_divergence (Theorem 1.1 collar radial/angular
+    log-stretch derivatives and logarithmic divergence); (9) Earthquake.retraction_blowup (Theorem
+    5.4: Fenchel-Nielsen retraction stretch limit (L/2) tanh(L/4) and unbounded blowup); and (10)
+    Earthquake.crossing_angle_bound (Proposition 4.3(1): crossing-angle factor <= 1.995). Twelve
+    supporting unconditional theorems in lean/Earthquake/ prove the regular pants-hexagon offset
+    and uniform radial error bound 5 (Lemma 4.2(3)), finite warped-collar stretch, six anharmonic
+    cross-ratio relabelings, harmonic square points, unit shear Jacobian, and crossing-length
+    derivative. Surface-level Teichmuller identifications, earthquake and Thurston norms on
+    general measured laminations, global Theorems 1.1-1.6, Proposition 5.1, Lemma 5.2, and
+    Proposition 5.3 are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.GT
+  - math.DG
+  - math.CV
+  - math.MG
+  msc2020:
+  - 30F60
+  - 32G15
+  - 30F10
+  - 52A21
+sources:
+- title: "Thurston's earthquake metric has unbounded asymmetry, and short earthquakes are geodesics"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24972922
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24972922
+  relationship: formalizes
+- title: "Thurston's earthquake metric on Teichmüller space is geodesically convex"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24971789
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24971789
+  relationship: background
+- title: "The earthquake metric on Teichmüller space"
+  authors:
+  - Yi Huang
+  - Ken'ichi Ohshika
+  - Huiping Pan
+  - Athanase Papadopoulos
+  id: 10.48550/arXiv.2404.19515
+  type: paper
+  location: https://doi.org/10.48550/arXiv.2404.19515
+  relationship: background
+- title: "Shearing hyperbolic surfaces, bending pleated surfaces and Thurston's symplectic form"
+  authors:
+  - Francis Bonahon
+  id: 10.5802/afst.829
+  type: paper
+  location: https://doi.org/10.5802/afst.829
+  relationship: background
+- title: "On isometries between Teichmüller spaces"
+  authors:
+  - Clifford J. Earle
+  - Irwin Kra
+  id: 10.1215/s0012-7094-74-04163-5
+  type: paper
+  location: https://doi.org/10.1215/s0012-7094-74-04163-5
+  relationship: background
+- title: "The Nielsen Realization Problem"
+  authors:
+  - Steven P. Kerckhoff
+  id: 10.2307/2007076
+  type: paper
+  location: https://doi.org/10.2307/2007076
+  relationship: background
+- title: "The Fenchel-Nielsen Deformation"
+  authors:
+  - Scott Wolpert
+  id: 10.2307/2007011
+  type: paper
+  location: https://doi.org/10.2307/2007011
+  relationship: background
+- title: "On the Symplectic Geometry of Deformations of a Hyperbolic Surface"
+  authors:
+  - Scott Wolpert
+  id: 10.2307/2007075
+  type: paper
+  location: https://doi.org/10.2307/2007075
+  relationship: background
+- title: "Behavior of geodesic-length functions on Teichmüller space"
+  authors:
+  - S. A. Wolpert
+  id: 10.4310/jdg/1211512642
+  type: paper
+  location: https://doi.org/10.4310/jdg/1211512642
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares ten 100% unconditional headline theorems in lean/RegistryChallenge.lean (103 lines,
+    10 deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean spanning
+    Theorem 1.1 collar calculation (collar_dilation, collar_divergence), Theorem 1.2(2)
+    convex-hull step (twist_cube), Theorem 1.5 coordinate kernels (torus_action_kernel,
+    cross_ratio_kernel), Theorem 1.6(3)-(4) modular model (torus_square_orbit), Lemma 4.1(1)
+    Penner shears (markoff_shears, stretch_endpoints), Proposition 4.3(1) (crossing_angle_bound),
+    and Theorem 5.4 (retraction_blowup), supported by 12 additional unconditional theorems across
+    12 submodules under lean/Earthquake/ plus root lean/Earthquake.lean and
+    lean/RegistrySolution.lean (14 zero-sorry proof modules across 16 .lean files, 22 public
+    theorems total; zero external hypotheses, zero errors, zero sorry in proof modules, zero
+    custom Lean axioms, zero native_decide). Does NOT formalize surface-level Teichmuller
+    identifications, earthquake/Thurston norms on general measured laminations, global Theorems
+    1.1-1.6, Proposition 5.1, Lemma 5.2, or Proposition 5.3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
+      library (lean/Earthquake/) and standalone challenge and solution statements; a Google Gemini
+      coordinating session integrated the pure Apache-2.0 release wrapper, claim maps, audit
+      scripts, and metadata; and an independent verifier session (separate run, zero code authored)
+      audited statements against the frozen v1.62 manuscript and independently verifies the cold
+      build, kernel axiom reports, kernel replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: surface-level Teichmuller identifications, earthquake and Thurston
+    norms on general measured laminations, global Theorems 1.1-1.6, Proposition 5.1, Lemma 5.2,
+    and Proposition 5.3 are NOT formalized in Lean.
+    (2) Coordinate-model formulation: the ten compared theorems formalize the exact modular,
+    cross-ratio, Markoff/Penner-shear, collar-metric, convex-hull, crossing-angle, and
+    Fenchel-Nielsen retraction coordinate engines used in the proofs.
+    (3) Supporting theorems: twelve additional unconditional theorems in lean/Earthquake/
+    (including Lemma 4.2(3) pants-shear offset and radial error bound 5 and finite warped-collar
+    stretch) are compiled, axiom-audited in AUDIT.md and PrintAxioms.lean, and replayed across
+    independent kernels via kernel_replay.sh.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze D1-D3 statement audit completed with zero defects on lean/RegistryChallenge.lean
+    (76f1cd2c) and lean/comparator.json (305ee248); pending independent cold verification receipts
+    (cold build, PrintAxioms, kernel replay, and sandboxed lake comparator).
+alignment:
+  namespace: Earthquake
+  statements:
+  - source: >-
+      Theorem 1.6(3)-(4) (once-punctured torus modular model): z in UpperHalfPlane has an SL(2,Z)
+      stabilizer with complex derivative -1 iff z lies in the SL(2,Z)-orbit of i.
+    lean: Earthquake.torus_square_orbit
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Modular.
+  - source: >-
+      Theorem 1.5 (modular action kernel): the kernel of the SL(2,Z) action on UpperHalfPlane is
+      exactly {1, -1}.
+    lean: Earthquake.torus_action_kernel
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Modular.
+  - source: >-
+      Theorem 1.5 (four-puncture cross-ratio kernel): a permutation of Fin 4 preserves the
+      cross-ratio of every injective complex quadruple iff it belongs to the Klein four-group V_4.
+    lean: Earthquake.cross_ratio_kernel
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Sphere.
+  - source: >-
+      Lemma 4.1(1) (Markoff cubic trace identity): traceX(u)^2 + traceY(k,u,t)^2 +
+      traceY(k+1,u,t)^2 = traceX(u) * traceY(k,u,t) * traceY(k+1,u,t) for u > 0.
+    lean: Earthquake.markoff_shears
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Face.
+  - source: >-
+      Lemma 4.1(1) (Penner-shear flat-face endpoints): width(u) > 0, the Penner-shear derivative
+      system eventually has unique solutions as k -> +/-infinity, and their limits are
+      (u, t +/- width(u)).
+    lean: Earthquake.stretch_endpoints
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Face.
+  - source: >-
+      Theorem 1.2(2) (convex-hull perturbation step): perturbed signed radius-R hypercube vertices
+      with error <= E contain the radius-r cube in their convex hull whenever 0 <= r and
+      r + E <= R.
+    lean: Earthquake.twist_cube
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Cube.
+  - source: >-
+      Theorem 1.1 (collar dilation derivatives): radial log-stretch derivative equals
+      1 / (eps * sqrt(1 - eps^2) * collar(eps)) and angular log-stretch derivative is <= 0 on
+      |r| <= collar(eps).
+    lean: Earthquake.collar_dilation
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Collar.
+  - source: >-
+      Theorem 1.1 (collar divergence asymptotic): sqrt(1 - eps^2) * collar(eps) / log(2 / eps) -> 1
+      and sqrt(1 - eps^2) * collar(eps) -> +infinity as eps -> 0+.
+    lean: Earthquake.collar_divergence
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Collar.
+  - source: >-
+      Theorem 5.4 (Fenchel-Nielsen retraction blowup): retractionStretch(a, L) -> (L/2) tanh(L/4)
+      as a -> +infinity and is unbounded over L > 0.
+    lean: Earthquake.retraction_blowup
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Retraction.
+  - source: >-
+      Proposition 4.3(1) (crossing-angle scalar bound): 1 + (2.05 - u/2) tanh(u/2) <= 1.995 for
+      all u >= 0.
+    lean: Earthquake.crossing_angle_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Earthquake.Axis.

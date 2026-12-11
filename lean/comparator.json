@@ -1,0 +1,22 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Earthquake.torus_square_orbit",
+    "Earthquake.torus_action_kernel",
+    "Earthquake.cross_ratio_kernel",
+    "Earthquake.markoff_shears",
+    "Earthquake.stretch_endpoints",
+    "Earthquake.twist_cube",
+    "Earthquake.collar_dilation",
+    "Earthquake.collar_divergence",
+    "Earthquake.retraction_blowup",
+    "Earthquake.crossing_angle_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
