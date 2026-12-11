@@ -161,9 +161,16 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze D1-D3 statement audit completed with zero defects on lean/RegistryChallenge.lean
-    (76f1cd2c) and lean/comparator.json (305ee248); pending independent cold verification receipts
-    (cold build, PrintAxioms, kernel replay, and sandboxed lake comparator).
+    Independent statement audit against frozen v1.62 TeX/PDF and cold verification passed with
+    zero defects on Lean 4.35.0: cold scripts/check.sh passed with zero errors across all 14
+    zero-sorry proof modules (3,299 jobs); all 22/22 public theorems verified strictly
+    standard-only ([propext, Classical.choice, Quot.sound]); whole-library kernel replay passed
+    all 7/7 kernels (leanchecker olean replay across 13 inventoried modules, leanexport 35,833
+    records accepted by leanchecker, leanchecker-paranoid, lean4lean 35,830 decls, bundled nanoda
+    37,571 decls, con-leche --verified 35,833 decls, con-ron --verified 35,833 decls, plus
+    standalone nanoda 0.4.32 37,571 decls); and sandboxed bwrap lake comparator passed 4/4 across
+    all 10 targets (standard, external standalone nanoda 0.4.32, --paranoid 6/6 bundled kernels,
+    and negative-control mutation rejected exit 1).
 alignment:
   namespace: Earthquake
   statements:
